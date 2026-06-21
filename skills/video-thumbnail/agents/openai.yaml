@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Thumbnail"
+  short_description: "Create social video thumbnails"
+  default_prompt: "Use $video-thumbnail to create a bold 9:16 thumbnail for this video."

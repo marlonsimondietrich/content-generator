@@ -1,0 +1,41 @@
+[
+  {
+    "start": 0.2,
+    "end": 1.35,
+    "words": [
+      { "text": "KI", "start": 0.2, "end": 0.54, "pill": true },
+      { "text": "braucht", "start": 0.54, "end": 0.9 },
+      { "text": "Workflow", "start": 0.9, "end": 1.35, "emphasis": true }
+    ]
+  },
+  {
+    "start": 1.48,
+    "end": 2.78,
+    "words": [
+      { "text": "nicht", "start": 1.48, "end": 1.82 },
+      { "text": "noch", "start": 1.82, "end": 2.08 },
+      { "text": "ein", "start": 2.08, "end": 2.28 },
+      { "text": "Tool", "start": 2.28, "end": 2.78, "pill": true }
+    ]
+  },
+  {
+    "start": 3.02,
+    "end": 4.56,
+    "words": [
+      { "text": "Erst", "start": 3.02, "end": 3.34 },
+      { "text": "analysieren", "start": 3.34, "end": 4.02, "emphasis": true },
+      { "text": "dann", "start": 4.02, "end": 4.24 },
+      { "text": "umsetzen", "start": 4.24, "end": 4.56, "emphasis": true }
+    ]
+  },
+  {
+    "start": 4.9,
+    "end": 6.3,
+    "words": [
+      { "text": "So", "start": 4.9, "end": 5.14 },
+      { "text": "wird", "start": 5.14, "end": 5.34 },
+      { "text": "AI", "start": 5.34, "end": 5.68, "pill": true },
+      { "text": "brauchbar", "start": 5.68, "end": 6.3, "emphasis": true }
+    ]
+  }
+]

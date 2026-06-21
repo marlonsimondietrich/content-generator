@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vibeperform Caption Edit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div
+      id="vibeperform-caption-edit"
+      data-composition-id="vibeperform-caption-edit"
+      data-start="0"
+      data-width="1080"
+      data-height="1920"
+      data-duration="12"
+    >
+      <div id="source-video-frame" class="source-video-frame" data-layout-allow-overflow>
+        <video
+          id="source-video"
+          data-start="0"
+          data-duration="12"
+          data-track-index="0"
+          src="source_hf.mp4"
+          muted
+          playsinline
+        ></video>
+      </div>
+      <audio
+        id="source-audio"
+        data-start="0"
+        data-duration="12"
+        data-track-index="1"
+        src="source_hf.mp4"
+        data-volume="1"
+      ></audio>
+
+      <div id="persistent-grade" class="persistent-grade" data-layout-ignore></div>
+      <div id="snippet-layer-stage" class="snippet-layer-stage" data-layout-allow-occlusion></div>
+      <div
+        id="caption-stage"
+        class="caption-stage"
+        data-layout-allow-occlusion
+        data-layout-allow-overlap
+      ></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="data.generated.js"></script>
+    <script src="snippet-layers.js"></script>
+    <script src="caption-engine.js"></script>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+
+        var config = window.VP_EDIT_CONFIG || {};
+        var groups = window.VP_CAPTION_GROUPS || [];
+        var duration = Number(config.duration || 12);
+        var root = document.getElementById("vibeperform-caption-edit");
+        var video = document.getElementById("source-video");
+        var audio = document.getElementById("source-audio");
+
+        root.setAttribute("data-duration", String(duration));
+        video.setAttribute("data-duration", String(duration));
+        audio.setAttribute("data-duration", String(duration));
+        video.src = config.videoSrc || "source_hf.mp4";
+        audio.src = config.audioSrc || config.videoSrc || "source_hf.mp4";
+
+        if (config.videoFit) {
+          root.setAttribute("data-video-fit", config.videoFit);
+        }
+        if (config.stylePreset) {
+          root.setAttribute("data-style-preset", config.stylePreset);
+        }
+
+        var tl = gsap.timeline({ paused: true });
+
+        window.VibeperformSnippetLayers.mount({
+          config: config,
+          timeline: tl,
+          duration: duration,
+          stageId: "snippet-layer-stage",
+        });
+
+        window.VibeperformCaptionEngine.mount({
+          groups: groups,
+          config: config,
+          timeline: tl,
+          stageId: "caption-stage",
+        });
+
+        tl.seek(0);
+        window.__timelines["vibeperform-caption-edit"] = tl;
+      })();
+    </script>
+  </body>
+</html>

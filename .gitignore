@@ -1,0 +1,34 @@
+.DS_Store
+
+# Python/cache artifacts
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Node/dependency artifacts
+node_modules/
+.npm/
+
+# HyperFrames and video job outputs
+renders/
+checks/
+jobs/
+*.log
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.wav
+*.mp3
+
+# Per-job generated template data
+data.generated.js
+caption-groups.json
+edit-config.json
+thumbnail.png
+
+# Local environment files
+.env
+.env.*

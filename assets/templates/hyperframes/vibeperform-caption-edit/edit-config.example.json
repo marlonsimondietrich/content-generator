@@ -1,0 +1,142 @@
+{
+  "duration": 10.8,
+  "videoSrc": "source_hf.mp4",
+  "audioSrc": "source_hf.mp4",
+  "videoFit": "cover",
+  "stylePreset": "vibeperform-purple",
+  "caption": {
+    "baseFontSize": 78,
+    "minFontSize": 48,
+    "maxWidth": 930,
+    "top": 1038,
+    "height": 388,
+    "sidePadding": 62,
+    "accent": "#A855F7",
+    "fill": "#FFFFFF"
+  },
+  "layers": [
+    {
+      "type": "background-shine",
+      "id": "shine-main",
+      "start": 0,
+      "end": 10.8,
+      "opacity": 0.78
+    },
+    {
+      "type": "premium-gradient-background",
+      "id": "premium-gradient-main",
+      "start": 0,
+      "end": 10.8,
+      "baseColor": "#A855F7",
+      "toneCount": 4,
+      "blurRadius": 120,
+      "direction": "bottom-right",
+      "glow": true,
+      "animationEnabled": true,
+      "animationDuration": 6.4,
+      "driftAmount": 34,
+      "pulseAmount": 0.06,
+      "opacity": 0.72,
+      "enabled": false
+    },
+    {
+      "type": "progress-ribbon",
+      "id": "progress",
+      "start": 0,
+      "end": 10.8
+    },
+    {
+      "type": "system-frame",
+      "id": "system-frame",
+      "start": 0.15,
+      "end": 2.8,
+      "label": "AI System",
+      "detail": "From raw idea to repeatable workflow"
+    },
+    {
+      "type": "definition-card",
+      "id": "definition-card",
+      "start": 2.7,
+      "end": 4.8,
+      "title": "Structure",
+      "detail": "Defines the next move"
+    },
+    {
+      "type": "dot-to-chart",
+      "id": "dot-chart",
+      "start": 4.55,
+      "end": 7.0,
+      "label": "Focus organizes motion",
+      "values": [0.18, 0.26, 0.42, 0.58, 0.78, 0.92]
+    },
+    {
+      "type": "callout-map",
+      "id": "callout-map",
+      "start": 6.85,
+      "end": 10.4,
+      "items": ["Build structure", "Create rhythm", "Shape meaning", "Ship faster"]
+    },
+    {
+      "type": "hook-title",
+      "id": "hook",
+      "start": 0.12,
+      "end": 1.95,
+      "text": "KI Beratung, die umgesetzt wird",
+      "accent": "umgesetzt",
+      "enabled": false
+    },
+    {
+      "type": "process-steps",
+      "id": "steps",
+      "start": 2.1,
+      "end": 4.2,
+      "steps": ["Analyse", "Workshop", "Prototyp", "Umsetzung"],
+      "enabled": false
+    },
+    {
+      "type": "screen-callout",
+      "id": "callout",
+      "start": 3.0,
+      "end": 5.0,
+      "eyebrow": "Workflow",
+      "text": "Erst der Prozess. Dann die richtige AI.",
+      "enabled": false
+    },
+    {
+      "type": "proof-metric",
+      "id": "metric",
+      "start": 4.15,
+      "end": 6.35,
+      "label": "Output",
+      "value": "1 Reel",
+      "detail": "aus Rohmaterial, Script und Timing",
+      "enabled": false
+    },
+    {
+      "type": "security-badge",
+      "id": "security",
+      "start": 4.6,
+      "end": 6.3,
+      "icon": "S",
+      "text": "Datenschutz und Sicherheit mitgedacht",
+      "enabled": false
+    },
+    {
+      "type": "cta-lower-third",
+      "id": "cta",
+      "start": 5.15,
+      "end": 6.7,
+      "text": "KI Workshop anfragen",
+      "pill": "vibeperform.com",
+      "enabled": false
+    },
+    {
+      "type": "mini-note",
+      "id": "note",
+      "start": 1.9,
+      "end": 3.2,
+      "text": "Unabhaengig beraten. Vor Ort analysieren.",
+      "enabled": false
+    }
+  ]
+}
