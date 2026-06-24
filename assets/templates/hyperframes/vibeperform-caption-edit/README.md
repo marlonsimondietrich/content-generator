@@ -79,8 +79,127 @@ This command writes `data.generated.js` and updates only the static duration/med
 - `dot-to-chart`
 - `premium-gradient-background`
 - `premium-gradient-card`
+- `visual-asset`
+- `url-card`
+- `html-capture`
+- `explainer-sequence`
+- `comparison-panel`
 
 Disable a layer with `"enabled": false` instead of deleting it when iterating.
+
+## Visual Storytelling Insert Layers
+
+Use these layers when a spoken segment is easier to understand with a supporting visual. They should clarify, prove, or structure the audio. Do not use them as decorative filler.
+
+All source files used by these layers must be local to the HyperFrames job directory before render. For URL and HTML references, capture the page or HTML into a PNG first and reference that local file. Live remote loading is not render-safe.
+
+### `visual-asset`
+
+Best for: PNG/JPG/WebP/SVG proof images, diagrams, UI screenshots, or supplied visuals.
+
+Config:
+
+```json
+{
+  "type": "visual-asset",
+  "id": "visual-proof",
+  "start": 1.6,
+  "end": 3.8,
+  "src": "assets/visuals/proof.png",
+  "fit": "cover",
+  "objectPosition": "center",
+  "label": "What changed",
+  "detail": "One short sentence tied to the audio"
+}
+```
+
+### `url-card`
+
+Best for: showing a referenced page, source, offer page, or URL mentioned in the video.
+
+Config:
+
+```json
+{
+  "type": "url-card",
+  "id": "source-url",
+  "start": 3.6,
+  "end": 5.9,
+  "label": "Source",
+  "title": "Referenced page title",
+  "detail": "Why this page matters here",
+  "url": "https://example.com/page",
+  "displayUrl": "example.com/page",
+  "faviconSrc": "assets/visuals/favicon.png",
+  "screenshotSrc": "assets/visuals/page.png"
+}
+```
+
+### `html-capture`
+
+Best for: user-provided HTML snippets, mockups, local pages, or lightweight demos. Final renders should use `screenshotSrc`. Use `allowIframe: true` only for trusted, static, local HTML during iteration.
+
+Config:
+
+```json
+{
+  "type": "html-capture",
+  "id": "html-snapshot",
+  "start": 5.8,
+  "end": 8.2,
+  "title": "Local HTML snapshot",
+  "detail": "Captured before final render",
+  "screenshotSrc": "assets/visuals/local-html.png"
+}
+```
+
+### `explainer-sequence`
+
+Best for: visualizing a process, framework, sequence, or transformation while the voice explains it.
+
+Config:
+
+```json
+{
+  "type": "explainer-sequence",
+  "id": "explainer",
+  "start": 2.2,
+  "end": 5.4,
+  "title": "How it works",
+  "detail": "One audio segment, one visual structure",
+  "steps": [
+    { "title": "Input", "detail": "Raw context" },
+    { "title": "Signal", "detail": "What matters" },
+    { "title": "Output", "detail": "Clear next step" }
+  ]
+}
+```
+
+### `comparison-panel`
+
+Best for: before/after, claim/evidence, old/new, or problem/solution beats.
+
+Config:
+
+```json
+{
+  "type": "comparison-panel",
+  "id": "before-after",
+  "start": 6.2,
+  "end": 9.3,
+  "label": "Before / After",
+  "before": {
+    "eyebrow": "Before",
+    "title": "Scattered context",
+    "detail": "Too many inputs to scan quickly"
+  },
+  "after": {
+    "eyebrow": "After",
+    "title": "Clear visual proof",
+    "detail": "The explanation gets a concrete image"
+  }
+}
+```
 
 ## Motion Template Blocks
 

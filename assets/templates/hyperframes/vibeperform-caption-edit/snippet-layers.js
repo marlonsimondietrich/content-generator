@@ -19,6 +19,23 @@
     return el;
   }
 
+  function createImage(src, className, alt) {
+    var img = createElement("img", className);
+    img.alt = safeText(alt);
+    img.decoding = "sync";
+    img.loading = "eager";
+    if (src) {
+      img.src = src;
+      img.onerror = function () {
+        img.setAttribute("data-missing-asset", "true");
+        console.warn("[snippet-layer] could not load image asset: " + src);
+      };
+    } else {
+      img.setAttribute("data-missing-asset", "true");
+    }
+    return img;
+  }
+
   function createSvgElement(tag, attrs) {
     var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
     Object.keys(attrs || {}).forEach(function (key) {
@@ -105,6 +122,16 @@
     parent.appendChild(document.createTextNode(before));
     parent.appendChild(createElement("span", "vp-hook-title__accent", accentText));
     parent.appendChild(document.createTextNode(after));
+  }
+
+  function addOptionalText(parent, className, value) {
+    var text = safeText(value);
+    if (!text) {
+      return null;
+    }
+    var el = createElement("div", className, text);
+    parent.appendChild(el);
+    return el;
   }
 
   function mountShine(stage, layer) {
@@ -342,6 +369,128 @@
     return el;
   }
 
+  function mountVisualAsset(stage, layer) {
+    var el = appendLayer(stage, layer, "vp-visual-asset");
+    el.setAttribute("data-fit", layer.fit || "cover");
+    if (layer.frame === false) {
+      el.setAttribute("data-unframed", "true");
+    }
+    var media = createElement("div", "vp-visual-asset__media");
+    var img = createImage(layer.src, "vp-visual-asset__image", layer.alt || layer.label);
+    img.style.objectFit = layer.fit || "cover";
+    img.style.objectPosition = layer.objectPosition || "center";
+    media.appendChild(img);
+    if (!layer.src) {
+      media.appendChild(createElement("div", "vp-visual-asset__placeholder", layer.placeholder || "Add local visual asset"));
+    }
+    el.appendChild(media);
+    if (layer.label || layer.detail || layer.callout) {
+      var copy = createElement("div", "vp-visual-asset__copy");
+      addOptionalText(copy, "vp-visual-asset__label", layer.label || layer.callout);
+      addOptionalText(copy, "vp-visual-asset__detail", layer.detail);
+      el.appendChild(copy);
+    }
+    return el;
+  }
+
+  function mountUrlCard(stage, layer) {
+    var el = appendLayer(stage, layer, "vp-url-card");
+    var top = createElement("div", "vp-url-card__top");
+    if (layer.faviconSrc) {
+      top.appendChild(createImage(layer.faviconSrc, "vp-url-card__favicon", "Favicon"));
+    } else {
+      top.appendChild(createElement("div", "vp-url-card__favicon vp-url-card__favicon--fallback", ">"));
+    }
+    var meta = createElement("div", "vp-url-card__meta");
+    addOptionalText(meta, "vp-url-card__label", layer.label || "Source");
+    addOptionalText(meta, "vp-url-card__url", layer.displayUrl || layer.url);
+    top.appendChild(meta);
+    el.appendChild(top);
+
+    if (layer.screenshotSrc) {
+      var shot = createElement("div", "vp-url-card__screenshot");
+      shot.appendChild(createImage(layer.screenshotSrc, "vp-url-card__screenshot-image", layer.title || layer.url));
+      el.appendChild(shot);
+    }
+
+    var body = createElement("div", "vp-url-card__body");
+    addOptionalText(body, "vp-url-card__title", layer.title || layer.url || "Page reference");
+    addOptionalText(body, "vp-url-card__detail", layer.detail);
+    el.appendChild(body);
+    return el;
+  }
+
+  function mountHtmlCapture(stage, layer) {
+    var el = appendLayer(stage, layer, "vp-html-capture");
+    var media = createElement("div", "vp-html-capture__media");
+    if (layer.allowIframe && layer.htmlSrc) {
+      var iframe = createElement("iframe", "vp-html-capture__iframe");
+      iframe.src = layer.htmlSrc;
+      iframe.setAttribute("title", safeText(layer.title || "HTML capture"));
+      iframe.setAttribute("sandbox", "");
+      media.appendChild(iframe);
+    } else {
+      media.appendChild(createImage(layer.screenshotSrc, "vp-html-capture__image", layer.title || "HTML snapshot"));
+      if (!layer.screenshotSrc) {
+        media.appendChild(createElement("div", "vp-html-capture__placeholder", layer.placeholder || "Capture HTML to a local PNG first"));
+      }
+    }
+    el.appendChild(media);
+    if (layer.title || layer.detail) {
+      var copy = createElement("div", "vp-html-capture__copy");
+      addOptionalText(copy, "vp-html-capture__title", layer.title);
+      addOptionalText(copy, "vp-html-capture__detail", layer.detail);
+      el.appendChild(copy);
+    }
+    return el;
+  }
+
+  function mountExplainerSequence(stage, layer) {
+    var el = appendLayer(stage, layer, "vp-explainer-sequence");
+    addOptionalText(el, "vp-explainer-sequence__title", layer.title);
+    addOptionalText(el, "vp-explainer-sequence__detail", layer.detail);
+    var list = createElement("div", "vp-explainer-sequence__items");
+    var steps = Array.isArray(layer.steps) && layer.steps.length ? layer.steps : ["Input", "Structure", "Output"];
+    steps.slice(0, 5).forEach(function (step, index) {
+      var item = createElement("div", "vp-explainer-sequence__item");
+      item.appendChild(createElement("div", "vp-explainer-sequence__index", String(index + 1).padStart(2, "0")));
+      if (typeof step === "string") {
+        item.appendChild(createElement("div", "vp-explainer-sequence__text", step));
+      } else {
+        item.appendChild(createElement("div", "vp-explainer-sequence__text", safeText(step.title || step.label || "Step")));
+        addOptionalText(item, "vp-explainer-sequence__subtext", step.detail);
+      }
+      list.appendChild(item);
+    });
+    el.appendChild(list);
+    return el;
+  }
+
+  function mountComparisonPanel(stage, layer) {
+    var el = appendLayer(stage, layer, "vp-comparison-panel");
+    var items = [
+      { key: "before", fallback: "Before" },
+      { key: "after", fallback: "After" },
+    ];
+    items.forEach(function (itemSpec) {
+      var data = layer[itemSpec.key] || {};
+      var panel = createElement("div", "vp-comparison-panel__item vp-comparison-panel__item--" + itemSpec.key);
+      addOptionalText(panel, "vp-comparison-panel__eyebrow", data.eyebrow || itemSpec.fallback);
+      if (data.imageSrc) {
+        var media = createElement("div", "vp-comparison-panel__media");
+        media.appendChild(createImage(data.imageSrc, "vp-comparison-panel__image", data.title || itemSpec.fallback));
+        panel.appendChild(media);
+      }
+      addOptionalText(panel, "vp-comparison-panel__title", data.title || data.label);
+      addOptionalText(panel, "vp-comparison-panel__detail", data.detail);
+      el.appendChild(panel);
+    });
+    if (layer.label) {
+      el.appendChild(createElement("div", "vp-comparison-panel__label", layer.label));
+    }
+    return el;
+  }
+
   var renderers = {
     "background-shine": mountShine,
     "hook-title": mountHookTitle,
@@ -358,6 +507,11 @@
     "definition-card": mountDefinitionCard,
     "callout-map": mountCalloutMap,
     "dot-to-chart": mountDotToChart,
+    "visual-asset": mountVisualAsset,
+    "url-card": mountUrlCard,
+    "html-capture": mountHtmlCapture,
+    "explainer-sequence": mountExplainerSequence,
+    "comparison-panel": mountComparisonPanel,
   };
 
   function animateStandardLayer(tl, layer, el) {
@@ -492,6 +646,62 @@
     hideLayerAtEnd(tl, el, start, end);
   }
 
+  function animateVisualAsset(tl, layer, el) {
+    var start = numberOr(layer.start, 0);
+    var end = numberOr(layer.end, start + 2.8);
+    var media = el.querySelector(".vp-visual-asset__media");
+    var copy = el.querySelector(".vp-visual-asset__copy");
+    tl.set(el, { visibility: "visible" }, start);
+    tl.fromTo(el, { opacity: 0, y: 28, scale: 0.96, filter: "blur(8px)" }, { opacity: numberOr(layer.opacity, 1), y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" }, start);
+    if (media) {
+      tl.fromTo(media, { scale: numberOr(layer.mediaEnterScale, 1.04) }, { scale: 1, duration: Math.max(0.8, end - start - 0.3), ease: "sine.out" }, start);
+    }
+    if (copy) {
+      tl.fromTo(copy, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, start + 0.18);
+    }
+    hideLayerAtEnd(tl, el, start, end);
+  }
+
+  function animateUrlCard(tl, layer, el) {
+    var start = numberOr(layer.start, 0);
+    var end = numberOr(layer.end, start + 2.6);
+    tl.set(el, { visibility: "visible" }, start);
+    tl.fromTo(el, { opacity: 0, y: 34, scale: 0.94, filter: "blur(8px)" }, { opacity: numberOr(layer.opacity, 1), y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "power3.out" }, start);
+    tl.fromTo(el.querySelectorAll(".vp-url-card__top, .vp-url-card__screenshot, .vp-url-card__body"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.28, stagger: 0.08, ease: "power2.out" }, start + 0.12);
+    hideLayerAtEnd(tl, el, start, end);
+  }
+
+  function animateHtmlCapture(tl, layer, el) {
+    var start = numberOr(layer.start, 0);
+    var end = numberOr(layer.end, start + 3.0);
+    tl.set(el, { visibility: "visible" }, start);
+    tl.fromTo(el, { opacity: 0, y: 24, scale: 0.95, filter: "blur(8px)" }, { opacity: numberOr(layer.opacity, 1), y: 0, scale: 1, filter: "blur(0px)", duration: 0.36, ease: "power3.out" }, start);
+    tl.fromTo(el.querySelector(".vp-html-capture__media"), { scale: numberOr(layer.mediaEnterScale, 1.03) }, { scale: 1, duration: Math.max(0.9, end - start - 0.4), ease: "sine.out" }, start + 0.05);
+    hideLayerAtEnd(tl, el, start, end);
+  }
+
+  function animateExplainerSequence(tl, layer, el) {
+    var start = numberOr(layer.start, 0);
+    var end = numberOr(layer.end, start + 3.0);
+    tl.set(el, { visibility: "visible" }, start);
+    tl.fromTo(el, { opacity: 0, y: 22, filter: "blur(6px)" }, { opacity: numberOr(layer.opacity, 1), y: 0, filter: "blur(0px)", duration: 0.28, ease: "power2.out" }, start);
+    tl.fromTo(el.querySelectorAll(".vp-explainer-sequence__title, .vp-explainer-sequence__detail"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, stagger: 0.06, ease: "power2.out" }, start + 0.08);
+    tl.fromTo(el.querySelectorAll(".vp-explainer-sequence__item"), { opacity: 0, x: -24, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.28, stagger: numberOr(layer.stagger, 0.16), ease: "power3.out" }, start + 0.24);
+    hideLayerAtEnd(tl, el, start, end);
+  }
+
+  function animateComparisonPanel(tl, layer, el) {
+    var start = numberOr(layer.start, 0);
+    var end = numberOr(layer.end, start + 3.0);
+    tl.set(el, { visibility: "visible" }, start);
+    tl.fromTo(el, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: numberOr(layer.opacity, 1), y: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, start);
+    tl.fromTo(el.querySelectorAll(".vp-comparison-panel__item"), { opacity: 0, y: 22, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, stagger: 0.14, ease: "power3.out" }, start + 0.14);
+    if (el.querySelector(".vp-comparison-panel__label")) {
+      tl.fromTo(el.querySelector(".vp-comparison-panel__label"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, start + 0.56);
+    }
+    hideLayerAtEnd(tl, el, start, end);
+  }
+
   window.VibeperformSnippetLayers = {
     mount: function (options) {
       var config = options.config || {};
@@ -524,6 +734,16 @@
           animateCalloutMap(options.timeline, layer, el);
         } else if (layer.type === "dot-to-chart") {
           animateDotToChart(options.timeline, layer, el);
+        } else if (layer.type === "visual-asset") {
+          animateVisualAsset(options.timeline, layer, el);
+        } else if (layer.type === "url-card") {
+          animateUrlCard(options.timeline, layer, el);
+        } else if (layer.type === "html-capture") {
+          animateHtmlCapture(options.timeline, layer, el);
+        } else if (layer.type === "explainer-sequence") {
+          animateExplainerSequence(options.timeline, layer, el);
+        } else if (layer.type === "comparison-panel") {
+          animateComparisonPanel(options.timeline, layer, el);
         } else {
           animateStandardLayer(options.timeline, layer, el);
         }

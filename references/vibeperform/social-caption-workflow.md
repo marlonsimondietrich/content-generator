@@ -279,8 +279,15 @@ Verfuegbare Snippet-Layer:
 - `definition-card` - gradient card for one term plus a short definition
 - `dot-to-chart` - sequential dots transforming into a minimal focus/progress chart
 - `callout-map` - white-canvas pill labels connected by animated curved lines
+- `visual-asset` - local PNG/JPG/WebP/SVG proof image, screenshot, or diagram with optional label
+- `url-card` - local page screenshot plus URL/title/source label
+- `html-capture` - render-safe snapshot of trusted local HTML, normally as a pre-rendered PNG
+- `explainer-sequence` - animated step list for explaining a process or framework
+- `comparison-panel` - before/after or claim/evidence split
 
 Layer beim Iterieren mit `"enabled": false` deaktivieren, statt die Struktur komplett zu loeschen.
+
+Wenn Kontext-Assets wie URLs, HTML, Screenshots, Diagramme oder Bilder vorhanden sind, zuerst eine Asset-Map erstellen. Jede visuelle Einblendung braucht Quelle, lokalen Render-Pfad, Rolle, Audio-Zeitfenster, Layer-Typ und Safe-Zone-Notiz. Remote-Seiten und HTML vor dem finalen Render als lokale Assets erfassen; HyperFrames soll nicht von Live-Netzwerkzugriff abhaengen.
 
 ## Schritt 11: Data Wrapper Erzeugen
 

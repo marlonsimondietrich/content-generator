@@ -1,0 +1,31 @@
+# Piper Thorsten High
+
+Local German TTS setup for content-generator jobs.
+
+## Runtime
+
+- Piper binary: `tools/piper/.venv/bin/piper`
+- Voice model: `tools/piper/voices/de_DE-thorsten-high/de_DE-thorsten-high.onnx`
+- Voice config: `tools/piper/voices/de_DE-thorsten-high/de_DE-thorsten-high.onnx.json`
+
+The installed Piper package is `piper-tts`. The Thorsten high German voice is an ONNX Piper voice from `Thorsten-Voice/Piper`.
+
+## Usage
+
+```bash
+tools/piper/generate-thorsten-high.sh input.txt output.wav
+```
+
+Optional third argument controls speech speed via Piper `--length-scale`:
+
+```bash
+tools/piper/generate-thorsten-high.sh input.txt output.wav 0.82
+```
+
+Lower values speak faster. For the Workinger promo, `0.82` plus a small ffmpeg `atempo=1.038` pass matched the existing 15.57 second composition.
+
+## Sources
+
+- Piper: https://github.com/OHF-voice/piper1-gpl
+- PyPI package: https://pypi.org/project/piper-tts/
+- Thorsten voice files: https://huggingface.co/Thorsten-Voice/Piper

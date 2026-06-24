@@ -44,8 +44,19 @@ Input processes:
 
 - Generate a word-level transcript when the user provides only a raw video take.
 - Group captions into short mobile-readable lines.
+- Scan supporting context assets when provided, such as images, URLs, HTML, screenshots, PDFs, diagrams, and short text snippets.
 - Inspect the HyperFrames composition before rendering.
 - Integrate the thumbnail as video frame 0, not only as MP4 cover art.
+
+## German TTS Script Preparation
+
+When using a German-only TTS voice such as Thorsten, prepare a dedicated spoken script instead of forcing the visual or canonical copy to change. Store it in the job source folder when possible, for example `source/voiceover-thorsten-de.txt`.
+
+- Translate English marketing terms to natural German wherever practical for spoken audio.
+- Keep canonical brand names, domains, product names, and approved campaign copy unchanged on screen unless the user explicitly wants visual copy changed.
+- For unavoidable English words, write a German phonetic approximation in the spoken script. Example: keep `Goodbean Coffee` or `goodbean.coffee` visually, but speak it as `Guddbien - Kofi`.
+- Record the chosen spoken pronunciation in `08_content-edit-plan.md` so rerenders and revisions stay consistent.
+- After changing spoken text, generate a short TTS pass, check the exact duration with `ffprobe`, update the HyperFrames audio `data-duration`, and rerender the affected outputs.
 
 ## Bundled Vibeperform Defaults
 
@@ -88,6 +99,37 @@ Available preview files:
 
 Prefer these previews when explaining options such as hook/title cards, process steps, proof metrics, screen callouts, lower thirds, mini notes, security badges, and premium gradient cards.
 
+## Visual Storytelling Inserts
+
+Use visual storytelling inserts when the audio explains something that becomes clearer with a concrete visual. Inserts must clarify, prove, compare, structure, or contextualize the spoken point. Do not add them as decoration.
+
+Supported insert sources:
+
+- Local images: PNG, JPG, WebP, SVG.
+- URLs: capture the page to a local screenshot before final render.
+- HTML: capture trusted local HTML to a local PNG by default; iframe only for trusted, static, local iteration.
+- Screenshots, diagrams, PDFs converted to images, short text snippets, and simple data points.
+
+Visual planning rubric:
+
+1. What is being explained in this audio segment?
+2. Which part is best shown graphically instead of only captioned?
+3. Which provided asset supports or proves that point?
+4. Should this beat use raw footage, talking-head plus overlay, image proof, URL card, page screenshot, HTML capture, comparison, or abstract explainer animation?
+5. What text or detail must remain readable on a 1080x1920 mobile render?
+
+Default layer choices:
+
+- `visual-asset`: supplied image, screenshot, diagram, UI proof, or PNG/WebP/SVG visual.
+- `url-card`: referenced URL or page with title, URL, optional favicon, and optional local screenshot.
+- `html-capture`: local screenshot of provided HTML; use live iframe only for trusted local drafts.
+- `explainer-sequence`: animated process, framework, or step-by-step concept.
+- `comparison-panel`: before/after, claim/evidence, old/new, or problem/solution beat.
+
+Prefer the existing snippet layers first, then these visual insert layers. Use bespoke HyperFrames scene work only when a storyboarded beat cannot be expressed with the reusable layer config.
+
+All remote pages, arbitrary HTML, and external visual assets must be converted or copied into the job folder before final render. HyperFrames renders should use local paths and must not depend on live network loading.
+
 ## Bundled HyperFrames Template
 
 Use `assets/templates/hyperframes/vibeperform-caption-edit/` as the canonical reusable template for captioned short-form edits unless the user provides a more specific template. Resolve the template path from the installed skill directory, then copy these files into the job `hyperframes/` directory:
@@ -107,6 +149,8 @@ Use `caption-groups.example.json` and `edit-config.example.json` as shape refere
 
 For premium gradient cards and abstract backgrounds, read `references/vibeperform/premium-gradient-rules.md` and `assets/templates/hyperframes/vibeperform-caption-edit/premium-gradient-template-spec.md` before configuring those layers.
 
+For visual storytelling inserts, use the layer types documented in `assets/templates/hyperframes/vibeperform-caption-edit/README.md`. Keep `index.html`, `styles.css`, `caption-engine.js`, and `snippet-layers.js` stable; express job-specific insert choices through `edit-config.json`.
+
 ## Intake Paths
 
 ### Prepared Workflow
@@ -119,11 +163,21 @@ Accept any available project files, including:
 - `07_asset-intake.md`
 - Normalized footage
 - Word-level transcript
+- Supporting visual context such as PNG/JPG/WebP/SVG files, screenshots, local HTML, URLs, PDFs to convert into images, diagrams, text snippets, or data points
 - Job-specific brand guidance such as `03_vibeperform-context.md`, otherwise use `references/vibeperform/content-context.md`
 - Job-specific social caption guidance, otherwise use `references/vibeperform/social-caption-workflow.md`
 - Reusable HyperFrames template such as the bundled `assets/templates/hyperframes/vibeperform-caption-edit/`
 
 Do not require every file if the user has provided enough source material to produce the edit.
+
+When supporting context assets exist, build an asset map before writing the edit plan:
+
+- Original source path or URL.
+- Local render-safe path inside the job folder.
+- Asset type: `image`, `url`, `html`, `screenshot`, `diagram`, `data`, or `text`.
+- Intended role: `proof`, `context`, `definition`, `step`, `comparison`, or `cta`.
+- The spoken segment or storyboard beat it supports.
+- Whether it needs capture, conversion, cropping, redaction, or simplification before render.
 
 ### Single Take Workflow
 
@@ -146,13 +200,25 @@ Before building, determine:
 
 - Hook and first-frame strategy.
 - Final duration and cut structure.
+- Spoken-audio structure: hook, setup, explanation beats, proof beats, and close.
 - Caption language, grouping, safe zones, and emphasis words.
 - Media map, track map, and audio timing.
+- Visual evidence map from provided context assets.
+- Beat-by-beat storyboard with timing, captions, raw-footage sections, overlays, graphical inserts, transitions, and SFX intent.
 - Overlay, callout, punch-in, transition, or background-removal needs.
 - Thumbnail source frame/time, text, and accent words.
 - Render target, usually 1080x1920 at 30 fps unless the user requests otherwise.
 
 Write `08_content-edit-plan.md` when the job has a persistent project folder. Include asset map, caption plan, effects, render settings, thumbnail plan, output paths, and publishing notes.
+
+If supporting context assets exist, include a `Visual Inserts` section in `08_content-edit-plan.md` with:
+
+- Source path or URL.
+- Asset type: `image`, `url`, `html`, `screenshot`, `diagram`, `data`, or `text`.
+- Role: `proof`, `context`, `definition`, `step`, `comparison`, or `cta`.
+- Timing range tied to the audio.
+- Selected layer type or a note that a custom HyperFrames scene is required.
+- Safe-zone, caption-overlap, and mobile-readability notes.
 
 When the edit needs cards or visual inserts, review `assets/template-previews/remaining-templates-overview.png` and the matching individual preview PNGs before selecting snippet layers.
 
@@ -168,6 +234,7 @@ When the edit needs cards or visual inserts, review `assets/template-previews/re
 - Do not call `tl.play()` for render-critical motion.
 - Keep all loops finite.
 - Build render-critical caption and edit data synchronously. Do not use async `fetch()` for data needed by HyperFrames at render time.
+- Use local render-safe paths for all visual insert assets. Do not reference live URLs, absolute filesystem paths, or external network assets from final composition HTML.
 
 When using the fixed caption-edit template, copy the bundled reusable template into the job `hyperframes/` directory or use an exact local copy, then generate only:
 
@@ -191,6 +258,9 @@ node build-data.mjs --captions caption-groups.json --config edit-config.json --o
 - Emphasize only important words, such as product names, proof terms, outcomes, or concept-specific vocabulary.
 - Preserve faces, gestures, proof visuals, and the natural intent of the source.
 - Use cuts and motion to support meaning, not decoration.
+- Use graphical or animated inserts only when they make the spoken explanation clearer, more concrete, or easier to trust.
+- For each insert, decide whether the beat should show talking-head footage only, talking-head plus overlay, full graphical insert, screenshot/page proof, or abstract explainer animation.
+- Keep inserted page text, URL cards, labels, and diagrams large enough to read on mobile. Prefer one short label over multiple small labels.
 - Use sound effects only when licensed or locally available.
 
 Useful effects:
@@ -200,6 +270,11 @@ Useful effects:
 - UI callout boxes for demos.
 - Timeline progress or step markers.
 - Freeze frame plus annotation for proof.
+- Visual asset proof cards.
+- URL cards or page screenshots when the audio references a page.
+- HTML captures for supplied local pages or mockups.
+- Explainer sequences for processes, frameworks, or transformations.
+- Comparison panels for before/after or claim/evidence beats.
 - Text behind subject when background removal is reliable.
 - Motion blur or whip cuts only when they fit the edit style.
 
@@ -296,6 +371,7 @@ Before returning the job:
 - Confirm duration and frame count did not grow.
 - Confirm audio is not shifted.
 - Inspect the composition or output visually for mobile readability, safe zones, and caption placement.
+- Inspect every visual insert frame for missing assets, remote-load failures, readable text, caption overlap, and alignment with the spoken segment.
 
 ## Stop Conditions
 
