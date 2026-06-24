@@ -77,6 +77,74 @@
       "items": ["Build structure", "Create rhythm", "Shape meaning", "Ship faster"]
     },
     {
+      "type": "visual-asset",
+      "id": "visual-proof",
+      "start": 1.6,
+      "end": 3.8,
+      "src": "assets/visuals/example-proof.png",
+      "fit": "cover",
+      "objectPosition": "center",
+      "label": "Proof on screen",
+      "detail": "Use local images to support the spoken point",
+      "enabled": false
+    },
+    {
+      "type": "url-card",
+      "id": "source-url",
+      "start": 3.6,
+      "end": 5.9,
+      "label": "Source",
+      "title": "Referenced page title",
+      "detail": "One short reason this page matters in the video",
+      "url": "https://example.com/page",
+      "displayUrl": "example.com/page",
+      "faviconSrc": "assets/visuals/example-favicon.png",
+      "screenshotSrc": "assets/visuals/example-page.png",
+      "enabled": false
+    },
+    {
+      "type": "html-capture",
+      "id": "html-snapshot",
+      "start": 5.8,
+      "end": 8.2,
+      "title": "Local HTML snapshot",
+      "detail": "Capture provided HTML to PNG before final render",
+      "screenshotSrc": "assets/visuals/example-html.png",
+      "enabled": false
+    },
+    {
+      "type": "explainer-sequence",
+      "id": "explainer",
+      "start": 2.2,
+      "end": 5.4,
+      "title": "How the idea works",
+      "detail": "Short animated structure for the audio segment",
+      "steps": [
+        { "title": "Input", "detail": "Raw context or question" },
+        { "title": "Signal", "detail": "What matters now" },
+        { "title": "Output", "detail": "A clearer next step" }
+      ],
+      "enabled": false
+    },
+    {
+      "type": "comparison-panel",
+      "id": "before-after",
+      "start": 6.2,
+      "end": 9.3,
+      "label": "Before / After",
+      "before": {
+        "eyebrow": "Before",
+        "title": "Scattered context",
+        "detail": "Too many inputs to scan quickly"
+      },
+      "after": {
+        "eyebrow": "After",
+        "title": "Clear visual proof",
+        "detail": "The explanation gets a concrete image"
+      },
+      "enabled": false
+    },
+    {
       "type": "hook-title",
       "id": "hook",
       "start": 0.12,
