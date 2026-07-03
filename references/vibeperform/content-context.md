@@ -48,6 +48,7 @@ Für dieses Reel passend:
 ## Aktuelle Proof Points aus gebündelten Quellen
 
 - Der Skill unterstützt einen festen Content-Produktionsworkflow von Kontext und Idee bis Script/Storyboard, Asset Intake, HyperFrames-Produktion, QA und Thumbnail-Integration.
+- `references/director-cutter-workflow.md` beschreibt den director-geführten Produktionsloop mit Playbook, Section-Tasks, Review-Artefakt und Final-Fusion-Freigabe.
 - `references/vibeperform/social-caption-workflow.md` beschreibt die Caption-/HyperFrames-Produktion.
 - `references/vibeperform/visual-caption-rules.md` beschreibt visuelle Caption- und Übergangsregeln.
 - `references/vibeperform/premium-gradient-rules.md` beschreibt die Premium-Gradient- und Card-Logik.

@@ -20,6 +20,7 @@ Use the bundled Vibeperform defaults when the user does not provide another bran
 Bundled reusable assets:
 
 - Vibeperform brand and production defaults: `references/vibeperform/`
+- Director/cutter production workflow: `references/director-cutter-workflow.md`
 - HyperFrames caption-edit template: `assets/templates/hyperframes/vibeperform-caption-edit/`
 - Visual preview PNGs for cards and overlays: `assets/template-previews/`
 - Companion thumbnail skill: `skills/video-thumbnail/`
@@ -39,9 +40,11 @@ Runtime tools:
 - Node.js and `npx hyperframes`.
 - `ffmpeg` and `ffprobe`.
 - Python 3 with Pillow for thumbnail dimension checks.
+- Optional German TTS helper: `tools/piper/generate-thorsten-high.sh` when German spoken audio is needed and no original audio exists.
 
 Input processes:
 
+- Run the director/cutter workflow when the job needs creative direction, section work, reviews, or final fusion.
 - Generate a word-level transcript when the user provides only a raw video take.
 - Group captions into short mobile-readable lines.
 - Scan supporting context assets when provided, such as images, URLs, HTML, screenshots, PDFs, diagrams, and short text snippets.
@@ -50,13 +53,40 @@ Input processes:
 
 ## German TTS Script Preparation
 
-When using a German-only TTS voice such as Thorsten, prepare a dedicated spoken script instead of forcing the visual or canonical copy to change. Store it in the job source folder when possible, for example `source/voiceover-thorsten-de.txt`.
+Use German TTS as a tool option when the job has German text that needs spoken audio and no original audio for that text, or when the user explicitly asks for German TTS. When using a German-only TTS voice such as Thorsten, prepare a dedicated spoken script instead of forcing the visual or canonical copy to change. Store it in the job source folder when possible, for example `source/voiceover-thorsten-de.txt`.
 
 - Translate English marketing terms to natural German wherever practical for spoken audio.
 - Keep canonical brand names, domains, product names, and approved campaign copy unchanged on screen unless the user explicitly wants visual copy changed.
 - For unavoidable English words, write a German phonetic approximation in the spoken script. Example: keep `Goodbean Coffee` or `goodbean.coffee` visually, but speak it as `Guddbien - Kofi`.
-- Record the chosen spoken pronunciation in `08_content-edit-plan.md` so rerenders and revisions stay consistent.
+- Record the chosen spoken pronunciation in `08_director-playbook.md` so rerenders and revisions stay consistent.
 - After changing spoken text, generate a short TTS pass, check the exact duration with `ffprobe`, update the HyperFrames audio `data-duration`, and rerender the affected outputs.
+- Do not replace usable original audio with German TTS unless the user asks for a voiceover replacement or the director documents that the original audio is unusable.
+- If using the bundled Piper helper, confirm the local Piper binary and `de_DE-thorsten-high.onnx` voice model exist first; the large ONNX model is a local dependency, not a guaranteed checked-in asset.
+
+## Director-Led Production
+
+Use `references/director-cutter-workflow.md` as the operating model for non-trivial jobs. This workflow defines the director, cutter, director-owned playbook, section task contract, director review artifact, hard QA rules, and final fusion gate.
+
+Roles:
+
+- The director owns the project, source notes, concept, script, message structure, section map, visual strategy, thumbnail strategy, QA rules, approvals, and final decision.
+- The cutter executes only director-approved section briefs using HyperFrames, the bundled template, visual snippets, captions, render tooling, and thumbnail tooling.
+- The cutter must not change the script, hook, concept, section order, claims, or visual purpose without a revised director task.
+
+Required director artifacts for persistent project folders:
+
+- `08_director-playbook.md`: source material review, director notes, concept, script, section map, visual evidence map, caption strategy, thumbnail strategy, German TTS option, QA rules, and approval state.
+- `09_section-tasks.md`: formal cutter task contract for each section, including script beat, message purpose, timing, source inputs, required visuals, forbidden changes, QA gates, and expected output.
+- `10_director-review.md`: review record for every section and final fusion, with decision, message check, script check, visual QA, technical QA, and required revisions.
+
+Hard director QA rules:
+
+- No added visual may overlap another added visual unless the director explicitly approves and documents the exception.
+- No caption may collide with an added visual, face, product, proof detail, CTA, or platform UI safe zone.
+- No visual insert is allowed without a clear message purpose tied to a script beat.
+- Every section must map to a script beat in the director playbook.
+- Final fusion may use only director-approved sections.
+- Visual inspection is required for every section and final output; command-line validation alone is not enough.
 
 ## Bundled Vibeperform Defaults
 
@@ -159,6 +189,9 @@ Use this path when the user provides storyboard, asset-intake notes, transcript,
 
 Accept any available project files, including:
 
+- `08_director-playbook.md`
+- `09_section-tasks.md`
+- `10_director-review.md`
 - `05_script-storyboard.md`
 - `07_asset-intake.md`
 - Normalized footage
@@ -185,16 +218,19 @@ Use this path when the user provides one raw vertical or horizontal video and as
 
 1. Inspect the video for aspect ratio, duration, audio presence, face placement, screen content, and obvious unusable sections.
 2. Transcribe the audio and create word-level timings.
-3. Find the strongest hook moment and place it in the first 1.5 seconds.
-4. Remove dead air, false starts, long pauses, duplicated phrasing, and weak openings while preserving meaning.
-5. Build a concise edit with punch-ins, caption emphasis, proof moments, and callouts only where they support comprehension.
-6. Render a 1080x1920 vertical video, create `thumbnail.png`, integrate it as frame 0, and return `../renders/final_with_thumbnail.mp4`.
+3. Act as director: derive the notes, concept, script, section map, visual strategy, and QA rules before cutter execution.
+4. Find the strongest hook moment and place it in the first 1.5 seconds.
+5. Remove dead air, false starts, long pauses, duplicated phrasing, and weak openings while preserving meaning.
+6. Build a concise edit with punch-ins, caption emphasis, proof moments, and callouts only where they support comprehension.
+7. Render a 1080x1920 vertical video, create `thumbnail.png`, integrate it as frame 0, and return `../renders/final_with_thumbnail.mp4`.
 
 If the source is horizontal, crop or reframe around the subject and important screen details. If the source contains screen recordings, zoom only enough to make mobile details readable. For Vibeperform-style single-take edits, use `references/vibeperform/brandbook.md`, `references/vibeperform/content-context.md`, and `references/vibeperform/raw-video-audio-polish-rules.md` as defaults.
 
 ## Production Process
 
 ### 1. Plan
+
+For non-trivial jobs, first read `references/director-cutter-workflow.md` and create or update `08_director-playbook.md`, `09_section-tasks.md`, and `10_director-review.md`. The old `08_content-edit-plan.md` may still be created for compatibility, but the director playbook is the source of truth for script, concept, section structure, and approval state.
 
 Before building, determine:
 
@@ -208,10 +244,13 @@ Before building, determine:
 - Overlay, callout, punch-in, transition, or background-removal needs.
 - Thumbnail source frame/time, text, and accent words.
 - Render target, usually 1080x1920 at 30 fps unless the user requests otherwise.
+- Which sections are approved for cutter execution.
 
-Write `08_content-edit-plan.md` when the job has a persistent project folder. Include asset map, caption plan, effects, render settings, thumbnail plan, output paths, and publishing notes.
+Write `08_director-playbook.md` when the job has a persistent project folder. Include source material reviewed, director notes, message concept, approved script, section map, visual evidence map, caption plan, effects, render settings, thumbnail plan, output paths, QA rules, and publishing notes. If local workflow compatibility requires it, also write `08_content-edit-plan.md` as an execution summary derived from the playbook.
 
-If supporting context assets exist, include a `Visual Inserts` section in `08_content-edit-plan.md` with:
+Write `09_section-tasks.md` before cutter execution. Each section task must map to a script beat and include approval state, message purpose, source inputs, timing range, required visuals, forbidden changes, QA gates, and expected cutter output.
+
+If supporting context assets exist, include a `Visual Evidence Map` or `Visual Inserts` section in `08_director-playbook.md` with:
 
 - Source path or URL.
 - Asset type: `image`, `url`, `html`, `screenshot`, `diagram`, `data`, or `text`.
@@ -223,6 +262,8 @@ If supporting context assets exist, include a `Visual Inserts` section in `08_co
 When the edit needs cards or visual inserts, review `assets/template-previews/remaining-templates-overview.png` and the matching individual preview PNGs before selecting snippet layers.
 
 ### 2. Build
+
+Build as the cutter only after a section has an approved task in `09_section-tasks.md`. If the implementation needs to change script, concept, section order, claims, visual purpose, or unapproved overlaps, stop and return the issue to the director instead of silently changing the creative plan.
 
 - Use HTML as the source of truth.
 - Use a root composition with `data-composition-id`, `data-start="0"`, `data-width="1080"`, `data-height="1920"`, and correct `data-duration`.
@@ -260,6 +301,9 @@ node build-data.mjs --captions caption-groups.json --config edit-config.json --o
 - Use cuts and motion to support meaning, not decoration.
 - Use graphical or animated inserts only when they make the spoken explanation clearer, more concrete, or easier to trust.
 - For each insert, decide whether the beat should show talking-head footage only, talking-head plus overlay, full graphical insert, screenshot/page proof, or abstract explainer animation.
+- Do not add an insert unless it has a message purpose tied to a script beat in the director playbook.
+- Do not let added visuals overlap each other unless the director explicitly approved the exception.
+- Do not let captions collide with inserts, faces, products, proof details, CTAs, or platform UI safe zones.
 - Keep inserted page text, URL cards, labels, and diagrams large enough to read on mobile. Prefer one short label over multiple small labels.
 - Use sound effects only when licensed or locally available.
 
@@ -292,7 +336,22 @@ tail -n 40 ../checks/render.log
 
 Only read the final summary or the last 20 to 40 log lines unless the render failed and targeted log inspection is needed.
 
-### 5. Thumbnail
+### 5. Director Review And Fusion
+
+After each section render or meaningful section update, review it as the director and update `10_director-review.md`.
+
+Approve a section only if:
+
+- It transports the intended message beat.
+- It follows the director-owned script and section task.
+- It has no unapproved added-visual overlap.
+- Captions do not collide with visuals, faces, products, proof details, CTAs, or safe zones.
+- Every insert has a clear purpose tied to the script beat.
+- Mobile readability and technical validation pass.
+
+If any check fails, mark the section `revision-required` and give the cutter a specific revision task. Final fusion is allowed only after every section in the director playbook has a director review decision of `approved`.
+
+### 6. Thumbnail
 
 After rendering, create and integrate the thumbnail.
 
@@ -364,6 +423,7 @@ ffmpeg -y \
 
 Before returning the job:
 
+- Confirm every section used in final fusion is director-approved in `10_director-review.md`.
 - Confirm `thumbnail.png` is 1080x1920.
 - Confirm frame 0 is the thumbnail.
 - Confirm frame 1 is already the actual video.
