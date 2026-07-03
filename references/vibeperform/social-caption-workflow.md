@@ -170,7 +170,7 @@ Captions sollten nicht wie klassische Untertitel aussehen. Fuer Social Media fun
 Regeln:
 
 - 2 bis 4 Woerter pro Gruppe als Standard.
-- Maximal 5 bis 6 Woerter, wenn die Phrase langsam gesprochen ist.
+- Nie mehr als 4 Woerter pro Caption-Zeile.
 - An Pausen, Satzgrenzen und Betonungen trennen.
 - Jede Gruppe hat `start` und `end`.
 - Jedes Wort hat eigene `start`- und `end`-Zeit.

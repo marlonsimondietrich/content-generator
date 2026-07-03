@@ -4,7 +4,7 @@ Create Instagram-ready short-form videos from prepared assets or a single raw vi
 
 Use it for Reels, Shorts, TikToks, captioned talking-head clips, demo clips, and social edits that need a polished `final_with_thumbnail.mp4`.
 
-The package includes Vibeperform brand and production defaults, so Vibeperform-style edits work even when the caller only provides source footage.
+The package includes a director/cutter production loop and Vibeperform brand and production defaults, so Vibeperform-style edits work even when the caller only provides source footage.
 
 ## Requirements
 
@@ -21,6 +21,7 @@ Runtime tools expected during production:
 - Node.js and `npx hyperframes`
 - `ffmpeg` and `ffprobe`
 - Python 3 with Pillow for thumbnail dimension checks
+- Optional German TTS helper in `tools/piper/` when German spoken audio is needed and no original audio exists
 
 Optional project inputs:
 
@@ -31,12 +32,28 @@ Optional project inputs:
 - Word-level transcript
 - Brand or style guidance
 - Social caption workflow notes
+- Director playbook, section tasks, or review notes
 - Bundled HyperFrames template in `assets/templates/hyperframes/vibeperform-caption-edit/`
 - Packaged visual preview PNGs in `assets/template-previews/`
+- Director/cutter workflow in `references/director-cutter-workflow.md`
 - Bundled thumbnail skill in `skills/video-thumbnail/`
 - Bundled Vibeperform defaults in `references/vibeperform/`
 
 When only one raw video is provided, the skill transcribes it, finds the hook, cuts dead air, creates mobile captions, adds useful punch-ins or callouts, renders 1080x1920, creates `thumbnail.png`, and delivers `../renders/final_with_thumbnail.mp4`.
+
+## Director/Cutter Production Loop
+
+The director owns the project: source notes, concept, script, section map, visual strategy, thumbnail strategy, QA rules, approvals, and final decision. The cutter executes only approved section briefs using HyperFrames, bundled templates, captions, overlays, and thumbnail tooling.
+
+For persistent project folders, the production loop should create or update:
+
+- `08_director-playbook.md`: director-owned source review, notes, concept, script, section map, visual evidence map, caption strategy, thumbnail strategy, German TTS option, QA rules, and approval state
+- `09_section-tasks.md`: formal cutter task contract for each section
+- `10_director-review.md`: director review artifact for every section and final fusion
+
+Hard QA rules include: no added visual overlaps another added visual unless explicitly approved, no caption/visual collision, no insert without message purpose, every section maps to a script beat, and final fusion uses only director-approved sections.
+
+Use German TTS as an option when German text needs spoken audio and no original audio exists for it, or when the user explicitly asks for German TTS. Keep the director-owned spoken script separate from visual copy. The Piper helper under `tools/piper/` expects a local Piper install and voice model; the large ONNX model is ignored by Git.
 
 ## Bundled Vibeperform Defaults
 
@@ -99,7 +116,10 @@ The required thumbnail workflow is included in `skills/video-thumbnail/`. Use `s
 
 The production run should create or update:
 
-- `08_content-edit-plan.md` when the job has a persistent project folder
+- `08_director-playbook.md` when the job has a persistent project folder
+- `09_section-tasks.md` for director-approved section briefs
+- `10_director-review.md` for section and final fusion review
+- `08_content-edit-plan.md` only when needed as a compatibility execution summary derived from the playbook
 - HyperFrames project files in the job `hyperframes/` directory
 - `caption-groups.json`
 - `edit-config.json`
@@ -160,11 +180,11 @@ Or place it in the user-level skill directory supported by your Codex distributi
 ## Example Prompts
 
 ```text
-$content-generator Turn this single raw take into an Instagram-ready Reel with captions, punch-ins, a thumbnail, and final_with_thumbnail.mp4.
+$content-generator Turn this single raw take into a director-led Instagram-ready Reel with captions, punch-ins, a thumbnail, and final_with_thumbnail.mp4.
 ```
 
 ```text
-Use $content-generator to build the final Reel from the prepared storyboard, transcript, and validated assets.
+Use $content-generator to create the director playbook, section tasks, and final Reel from the prepared storyboard, transcript, and validated assets.
 ```
 
 ```text
@@ -173,6 +193,6 @@ Use $content-generator to cut this screen-recording demo into a 1080x1920 Short 
 
 ## Publishing Notes
 
-- Publish only the skill package files: `SKILL.md`, `README.md`, `agents/openai.yaml`, `references/vibeperform/`, `assets/templates/`, `assets/template-previews/`, `skills/video-thumbnail/`, and any future reusable scripts or references that are intentionally part of the skill.
+- Publish only the skill package files: `SKILL.md`, `README.md`, `agents/openai.yaml`, `references/director-cutter-workflow.md`, `references/vibeperform/`, `assets/templates/`, `assets/template-previews/`, `skills/video-thumbnail/`, `tools/piper/`, and any future reusable scripts or references that are intentionally part of the skill.
 - Do not commit job renders, generated media, check frames, local normalized footage, or copied template instances.
 - If this folder becomes a standalone public repository, keep the `LICENSE` file with the published package.

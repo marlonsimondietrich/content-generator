@@ -1,4 +1,4 @@
 interface:
   display_name: "Content Generator"
   short_description: "Create Instagram-ready short-form videos."
-  default_prompt: "Use $content-generator to turn my raw take or prepared assets into an Instagram-ready vertical video with captions, thumbnail, and final_with_thumbnail.mp4."
+  default_prompt: "Use $content-generator to run the director-led workflow and turn my raw take or prepared assets into an Instagram-ready vertical video with captions, thumbnail, and final_with_thumbnail.mp4."

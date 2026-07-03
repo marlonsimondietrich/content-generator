@@ -2,6 +2,8 @@
 
 Local German TTS setup for content-generator jobs.
 
+Use this only when German text needs spoken audio and no usable original audio exists for that text, or when the user explicitly asks for German TTS. The director owns the approved spoken script and pronunciation notes before this tool is run.
+
 ## Runtime
 
 - Piper binary: `tools/piper/.venv/bin/piper`
@@ -9,6 +11,8 @@ Local German TTS setup for content-generator jobs.
 - Voice config: `tools/piper/voices/de_DE-thorsten-high/de_DE-thorsten-high.onnx.json`
 
 The installed Piper package is `piper-tts`. The Thorsten high German voice is an ONNX Piper voice from `Thorsten-Voice/Piper`.
+
+The large `.onnx` voice model is intentionally ignored by Git. Install or copy it locally before using `generate-thorsten-high.sh`; the checked-in JSON file alone is not enough to synthesize audio.
 
 ## Usage
 
