@@ -1,6 +1,6 @@
 # Caption Edit Template
 
-Reusable HyperFrames template for the `content-generator` skill. Keep `index.html`, `styles.css`, `caption-engine.js`, and `snippet-layers.js` stable. For each Reel, generate only the JSON inputs and the small `data.generated.js` wrapper.
+Reusable HyperFrames template for the `mareike-marketing-content-generator` skill. Keep `index.html`, `styles.css`, `caption-engine.js`, and `snippet-layers.js` stable. For each Reel, generate only the JSON inputs, `brand.generated.css`, and the small `data.generated.js` wrapper.
 
 ## Files
 
@@ -8,6 +8,7 @@ Reusable HyperFrames template for the `content-generator` skill. Keep `index.htm
 - `styles.css` contains the caption, overlay, card, and snippet styling.
 - `caption-engine.js` builds and animates caption groups synchronously.
 - `snippet-layers.js` mounts reusable overlay snippets from config.
+- `brand.generated.css` is generated per project from `.mareike-marketing/brand-profile.json`; the bundled file is intentionally empty.
 - `caption-groups.json` is generated per job from transcript/storyboard.
 - `edit-config.json` is generated per job for media, duration, caption position, and enabled layers.
 - `data.generated.js` is generated from the two JSON files and loaded synchronously by `index.html`.
@@ -19,7 +20,8 @@ Reusable HyperFrames template for the `content-generator` skill. Keep `index.htm
 From a job `hyperframes/` folder:
 
 ```bash
-TEMPLATE_DIR="${CONTENT_GENERATOR_SKILL_DIR}/assets/templates/hyperframes/vibeperform-caption-edit"
+MAREIKE_MARKETING_SKILL_DIR="${MAREIKE_MARKETING_SKILL_DIR:-${CONTENT_GENERATOR_SKILL_DIR:-/path/to/mareike-marketing-content-generator}}"
+TEMPLATE_DIR="${MAREIKE_MARKETING_SKILL_DIR}/assets/templates/hyperframes/vibeperform-caption-edit"
 
 cp "$TEMPLATE_DIR/index.html" .
 cp "$TEMPLATE_DIR/styles.css" .
@@ -27,6 +29,7 @@ cp "$TEMPLATE_DIR/caption-engine.js" .
 cp "$TEMPLATE_DIR/snippet-layers.js" .
 cp "$TEMPLATE_DIR/build-data.mjs" .
 cp "$TEMPLATE_DIR/caption-overrides.json" .
+cp "$TEMPLATE_DIR/brand.generated.css" .
 cp "$TEMPLATE_DIR/caption-groups.example.json" caption-groups.json
 cp "$TEMPLATE_DIR/edit-config.example.json" edit-config.json
 ```
@@ -45,6 +48,15 @@ node build-data.mjs --captions caption-groups.json --config edit-config.json --o
 ```
 
 This command writes `data.generated.js` and updates only the static duration/media attributes in the copied `index.html`.
+
+If `.mareike-marketing/brand-profile.json` exists for the project, generate the local brand CSS before building or rendering:
+
+```bash
+node "$MAREIKE_MARKETING_SKILL_DIR/scripts/apply-brand-profile.mjs" \
+  --profile ../.mareike-marketing/brand-profile.json \
+  --out brand.generated.css \
+  --config edit-config.json
+```
 
 ## Caption Data Shape
 

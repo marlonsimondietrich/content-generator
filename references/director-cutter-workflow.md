@@ -1,6 +1,6 @@
 # Director And Cutter Workflow
 
-This workflow turns `content-generator` from a single production checklist into a director-led production loop. Use it whenever the job includes more than a trivial one-shot caption render, and always use it when the user provides multiple materials, video sections, brand context, URLs, screenshots, scripts, or requested visual inserts.
+This workflow turns `mareike-marketing-content-generator` from a single production checklist into a director-led production loop. Use it whenever the job includes more than a trivial one-shot caption render, and always use it when the user provides multiple materials, video sections, brand context, URLs, screenshots, scripts, or requested visual inserts.
 
 ## Roles
 

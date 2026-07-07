@@ -1,9 +1,9 @@
 ---
-name: video-thumbnail
-description: Create bold social-video thumbnails or cover images from video files. Use when Codex needs to generate a thumbnail, cover frame, preview image, TikTok/Reels/Shorts cover, YouTube thumbnail, or still image with a text layer from a spoken video or rendered MP4; supports 9:16, 16:9, and square outputs with customizable font, text size, colors, and highlighted keywords.
+name: mareike-marketing-video-thumbnail
+description: Create bold Mareike Marketing social-video thumbnails or cover images from video files. Use when Codex needs to generate a thumbnail, cover frame, preview image, TikTok/Reels/Shorts cover, YouTube thumbnail, or still image with a text layer from a spoken video or rendered MP4; supports 9:16, 16:9, and square outputs with customizable font, text size, colors, and highlighted keywords.
 ---
 
-# Video Thumbnail
+# Mareike Marketing Video Thumbnail
 
 ## Overview
 
@@ -12,7 +12,7 @@ Create a thumbnail from a video by extracting a good frame, cropping it to the t
 Use the bundled script whenever possible:
 
 ```bash
-VIDEO_THUMBNAIL_SKILL_DIR="${VIDEO_THUMBNAIL_SKILL_DIR:-skills/video-thumbnail}"
+VIDEO_THUMBNAIL_SKILL_DIR="${VIDEO_THUMBNAIL_SKILL_DIR:-skills/mareike-marketing-video-thumbnail}"
 
 python3 "$VIDEO_THUMBNAIL_SKILL_DIR/scripts/create_thumbnail.py" \
   input.mp4 \
@@ -68,7 +68,7 @@ Avoid:
 Core:
 
 ```bash
-VIDEO_THUMBNAIL_SKILL_DIR="${VIDEO_THUMBNAIL_SKILL_DIR:-skills/video-thumbnail}"
+VIDEO_THUMBNAIL_SKILL_DIR="${VIDEO_THUMBNAIL_SKILL_DIR:-skills/mareike-marketing-video-thumbnail}"
 
 python3 "$VIDEO_THUMBNAIL_SKILL_DIR/scripts/create_thumbnail.py" VIDEO \
   --text "TITLE" \

@@ -1,6 +1,6 @@
 # Visual Caption And Motion Rules
 
-This file stores reusable visual rules for Vibeperform Reels. Use it during `content-generator` planning and HyperFrames production, especially when planning transitions, kinetic captions, snippet layers, and motion blocks.
+This file stores reusable visual rules for Vibeperform Reels. Use it during `mareike-marketing-content-generator` planning and HyperFrames production, especially when planning transitions, kinetic captions, snippet layers, and motion blocks.
 
 ## Motion Transition Rules
 
