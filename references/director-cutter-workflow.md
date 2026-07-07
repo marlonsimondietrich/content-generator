@@ -8,6 +8,52 @@ This workflow turns `content-generator` from a single production checklist into 
 
 The director owns the project.
 
+Before starting initial work, the director must ingest these essential notes and use them when writing the director playbook, especially the concept, hook, audience framing, transformation, and first-step CTA.
+
+**Essenziell**
+
+- Die profitabelste Meta-Fähigkeit ist nicht AI, Coding oder Marketing, sondern das Verstehen menschlicher Natur.
+- Wer versteht, was Menschen bewegt, kann besser schreiben, verkaufen, führen, Produkte bauen und Chancen schaffen.
+- Der Mensch reagiert nicht primär auf Logik, sondern auf Probleme, Identität, Status, Zugehörigkeit, Zukunftsbilder und klare nächste Schritte.
+- AI löst Utility. Menschen suchen Bedeutung, Story, Orientierung und Transformation.
+
+**Die 3 Grundspannungen**
+
+- **Survival Tension:** Menschen achten auf Bedrohungen, Risiken, Verluste, Probleme und verpasste Chancen.
+- **Identity Tension:** Menschen wollen zu einer Gruppe gehören, Status haben und ihr Selbstbild schützen.
+- **Progress Tension:** Menschen wollen Klarheit, Richtung, Sinn, Fortschritt und eine bessere Version ihrer Zukunft.
+
+**Die 5 Hebel**
+
+- **1. Bedrohung benennen:** Erst das Problem sichtbar machen, dann die Lösung anbieten.
+- **2. Identität spiegeln:** Menschen mit „Wenn du …“ oder „Für Menschen, die …“ direkt in ihrem Selbstbild ansprechen.
+- **3. Menschen ausschließen:** Klar sagen, für wen etwas nicht ist. Das schafft stärkere Zugehörigkeit bei den Richtigen.
+- **4. Transformation zeigen:** Nicht nur Features erklären, sondern den besseren zukünftigen Zustand greifbar machen.
+- **5. Ersten Schritt geben:** Veränderung beginnt leichter, wenn der nächste Schritt klein, klar und sofort machbar ist.
+
+**Wichtige Merksätze**
+
+- Aufmerksamkeit entsteht durch Spannung.
+- Wunsch entsteht durch ein konkretes Zukunftsbild.
+- Handlung entsteht durch einen einfachen ersten Schritt.
+- Theorie über Menschen reicht nicht. Man muss schreiben, sprechen, verkaufen, testen und Feedback aus der Realität bekommen.
+- Persuasion ist ethisch, wenn sie auf echtem Nutzen, Werttausch und gegenseitigem Vorteil basiert.
+
+**Praktische Formel**
+
+- Problem benennen.
+- Zielgruppe/Identität spiegeln.
+- Falsche Zielgruppe ausschließen.
+- Transformation greifbar machen.
+- Einen klaren ersten Schritt geben.
+
+**Auf KI-Beratung Übertragen**
+
+- Nicht starten mit: „Wir bauen AI-Agenten.“
+- Besser starten mit: „Sie verlieren jede Woche Stunden durch Anfragen, Rückfragen, Angebotsentwürfe und Nachfassen.“
+- Dann zeigen: „Der Agent sortiert Anfragen vor, erkennt fehlende Infos und erstellt einen Entwurf zur Freigabe.“
+- Abschluss: „Erster Schritt: Wir nehmen einen echten Anfrageprozess und bauen daraus eine review-gated Demo.“
+
 Responsibilities:
 
 - Review all provided materials as one body of evidence: source videos, transcripts, brand notes, URLs, screenshots, images, documents, previous outputs, and user instructions.

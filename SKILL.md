@@ -67,6 +67,8 @@ Use German TTS as a tool option when the job has German text that needs spoken a
 
 Use `references/director-cutter-workflow.md` as the operating model for non-trivial jobs. This workflow defines the director, cutter, director-owned playbook, section task contract, director review artifact, hard QA rules, and final fusion gate.
 
+Before the director starts initial planning, ingest the essential director notes in `references/director-cutter-workflow.md`; apply them to the hook, problem framing, audience identity, transformation, and first-step CTA.
+
 Roles:
 
 - The director owns the project, source notes, concept, script, message structure, section map, visual strategy, thumbnail strategy, QA rules, approvals, and final decision.
