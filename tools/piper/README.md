@@ -1,6 +1,6 @@
 # Piper Thorsten High
 
-Local German TTS setup for content-generator jobs.
+Local German TTS setup for Mareike Marketing video jobs.
 
 Use this only when German text needs spoken audio and no usable original audio exists for that text, or when the user explicitly asks for German TTS. The director owns the approved spoken script and pronunciation notes before this tool is run.
 

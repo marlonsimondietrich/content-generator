@@ -1,6 +1,6 @@
 # Raw Video Audio Polish Rules
 
-Use these rules during `content-generator` intake and HyperFrames production when Marlon provides raw talking-head footage.
+Use these rules during `mareike-marketing-content-generator` intake and HyperFrames production when Marlon provides raw talking-head footage.
 
 ## Sweetened 1.05 Preset
 

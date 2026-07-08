@@ -207,8 +207,8 @@ Datei speichern als `caption-groups.json`. Beispiel:
 Nutze fuer Vibeperform-Reels das feste Template:
 
 ```bash
-CONTENT_GENERATOR_SKILL_DIR="${CONTENT_GENERATOR_SKILL_DIR:-/path/to/content-generator}"
-TEMPLATE_DIR="$CONTENT_GENERATOR_SKILL_DIR/assets/templates/hyperframes/vibeperform-caption-edit"
+MAREIKE_MARKETING_SKILL_DIR="${MAREIKE_MARKETING_SKILL_DIR:-${CONTENT_GENERATOR_SKILL_DIR:-/path/to/mareike-marketing-content-generator}}"
+TEMPLATE_DIR="$MAREIKE_MARKETING_SKILL_DIR/assets/templates/hyperframes/vibeperform-caption-edit"
 
 cp "$TEMPLATE_DIR/index.html" .
 cp "$TEMPLATE_DIR/styles.css" .
@@ -400,12 +400,12 @@ Pruefen:
 
 ## Schritt 18: Thumbnail Erzeugen
 
-Nach dem Caption-Render wird ein Thumbnail aus dem fertigen oder normalisierten Video erzeugt. Verwende dafuer den gebuendelten Skill `video-thumbnail` beziehungsweise das Skript:
+Nach dem Caption-Render wird ein Thumbnail aus dem fertigen oder normalisierten Video erzeugt. Verwende dafuer den gebuendelten Skill `mareike-marketing-video-thumbnail` beziehungsweise das Skript:
 
 ```bash
-CONTENT_GENERATOR_SKILL_DIR="${CONTENT_GENERATOR_SKILL_DIR:-/path/to/content-generator}"
+CONTENT_GENERATOR_SKILL_DIR="${CONTENT_GENERATOR_SKILL_DIR:-/path/to/mareike-marketing-content-generator}"
 
-python3 "$CONTENT_GENERATOR_SKILL_DIR/skills/video-thumbnail/scripts/create_thumbnail.py" source_hf.mp4 \
+python3 "$CONTENT_GENERATOR_SKILL_DIR/skills/mareike-marketing-video-thumbnail/scripts/create_thumbnail.py" source_hf.mp4 \
   --text "Text automatisch einblenden" \
   --accent-words "automatisch" \
   --time 2.2 \
@@ -602,7 +602,7 @@ Wenn ein Thumbnail-Segment vorangestellt wird, verschiebt sich der eigentliche T
 14. Rendern und Logs nach `../checks/render.log` umleiten.
 15. Nur finale Zusammenfassung oder `tail -n 40 ../checks/render.log` lesen.
 16. Pruefframes ansehen.
-17. Thumbnail mit `video-thumbnail` erzeugen.
+17. Thumbnail mit `mareike-marketing-video-thumbnail` erzeugen.
 18. Thumbnail als genau einen ersten Videoframe einsetzen.
 19. Den ersten Original-Videoframe entfernen, damit die Dauer nicht waechst.
 20. Optional Thumbnail als `attached_pic` Cover-Art anhaengen.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mareike Thumbnail"
+  short_description: "Create social video thumbnails."
+  default_prompt: "Use $mareike-marketing-video-thumbnail to create a bold 9:16 thumbnail for this video."

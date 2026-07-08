@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mareike Marketing Init"
+  short_description: "Set up brand style for Mareike."
+  default_prompt: "Use $mareike-marketing-init to create a brand profile from my colors, mood, website, or brand notes and generate a style preview."

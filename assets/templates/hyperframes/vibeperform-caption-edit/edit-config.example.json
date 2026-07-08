@@ -4,6 +4,7 @@
   "audioSrc": "source_hf.mp4",
   "videoFit": "cover",
   "stylePreset": "vibeperform-purple",
+  "brandCss": "brand.generated.css",
   "caption": {
     "baseFontSize": 78,
     "minFontSize": 48,

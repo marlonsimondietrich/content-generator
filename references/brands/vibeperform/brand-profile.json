@@ -1,0 +1,44 @@
+{
+  "brandName": "Vibeperform",
+  "styleIntent": ["implementation-focused", "professional", "clear", "tech-optimist"],
+  "colors": {
+    "primary": "#A855F7",
+    "accent": "#60A5FA",
+    "background": "#050816",
+    "surface": "#F8FAFC",
+    "text": "#0F172A",
+    "muted": "#64748B",
+    "captionFill": "#FFFFFF",
+    "captionStroke": "#050816",
+    "captionAccent": "#A855F7",
+    "captionPill": "#A855F7"
+  },
+  "typography": {
+    "bodyFontFamily": "Inter, system-ui, sans-serif",
+    "headingFontFamily": "Inter, system-ui, sans-serif",
+    "captionFontFamily": "Inter, system-ui, sans-serif",
+    "captionFontWeight": 850
+  },
+  "motion": {
+    "gradientBaseColor": "#A855F7",
+    "mood": "premium-purple"
+  },
+  "content": {
+    "ctaText": "KI Workshop anfragen",
+    "ctaPill": "vibeperform.com",
+    "tone": ["professionell", "ergebnisorientiert", "kollaborativ", "klar"],
+    "noGoWords": ["viral garantiert", "AI macht dich reich"]
+  },
+  "sources": [
+    {
+      "type": "bundled-reference",
+      "value": "references/vibeperform/brandbook.md",
+      "usedFor": ["colors", "typography", "tone"]
+    }
+  ],
+  "confidence": {
+    "colors": "high",
+    "typography": "medium",
+    "tone": "high"
+  }
+}

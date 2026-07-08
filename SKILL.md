@@ -1,13 +1,13 @@
 ---
-name: content-generator
-description: Produce Instagram-ready short-form videos such as Reels, Shorts, TikToks, and vertical social clips. Use when asked to turn prepared storyboard/assets or a single raw video take into a polished 1080x1920 cut with HyperFrames composition, mobile captions, edits, overlays, GSAP animations, thumbnail creation, and final_with_thumbnail.mp4 delivery.
+name: mareike-marketing-content-generator
+description: Produce Instagram-ready short-form videos for Mareike Marketing, including Reels, Shorts, TikToks, and vertical social clips. Use when asked to turn prepared storyboard/assets or a single raw video take into a polished 1080x1920 cut with HyperFrames composition, project-local brand styling from .mareike-marketing/brand-profile.json, mobile captions, edits, overlays, GSAP animations, thumbnail creation, and final_with_thumbnail.mp4 delivery.
 ---
 
-# Content Generator
+# Mareike Marketing Content Generator
 
 ## Goal
 
-Turn prepared assets or one raw video take into a publishable Instagram-ready vertical video.
+Turn prepared assets or one raw video take into a publishable Instagram-ready vertical video with Mareike Marketing's director-led workflow and project-local brand styling.
 
 Primary deliverables:
 
@@ -15,15 +15,18 @@ Primary deliverables:
 - `thumbnail.png`
 - `../renders/final_with_thumbnail.mp4`
 
-Use the bundled Vibeperform defaults when the user does not provide another brand or style source. If the user provides job-specific brand files, style notes, or approved direction, let those override the bundled defaults.
+Use `.mareike-marketing/brand-profile.json` when it exists. If no project-local Mareike brand profile exists, use job-specific brand files, style notes, or approved direction. Use the bundled Vibeperform defaults only as fallback.
 
 Bundled reusable assets:
 
 - Vibeperform brand and production defaults: `references/vibeperform/`
+- Mareike brand profile schema: `references/brand-profile-schema.md`
+- Mareike brand apply script: `scripts/apply-brand-profile.mjs`
+- Mareike init skill: `skills/mareike-marketing-init/`
 - Director/cutter production workflow: `references/director-cutter-workflow.md`
 - HyperFrames caption-edit template: `assets/templates/hyperframes/vibeperform-caption-edit/`
 - Visual preview PNGs for cards and overlays: `assets/template-previews/`
-- Companion thumbnail skill: `skills/video-thumbnail/`
+- Companion thumbnail skill: `skills/mareike-marketing-video-thumbnail/`
 
 ## Tools
 
@@ -33,7 +36,7 @@ Companion skills:
 - `hyperframes-cli` for init, lint, validate, inspect, preview, and render.
 - `gsap` for deterministic paused animation timelines.
 - `hyperframes-media` or available media helpers for transcription, TTS, and background removal when needed.
-- Bundled `skills/video-thumbnail` or the configured thumbnail script for social cover creation and frame-0 integration.
+- Bundled `skills/mareike-marketing-video-thumbnail` or the configured thumbnail script for social cover creation and frame-0 integration.
 
 Runtime tools:
 
@@ -44,12 +47,39 @@ Runtime tools:
 
 Input processes:
 
+- If `.mareike-marketing/brand-profile.json` is missing and the user wants a new brand style, run or recommend `mareike-marketing-init` before production.
 - Run the director/cutter workflow when the job needs creative direction, section work, reviews, or final fusion.
 - Generate a word-level transcript when the user provides only a raw video take.
 - Group captions into short mobile-readable lines.
 - Scan supporting context assets when provided, such as images, URLs, HTML, screenshots, PDFs, diagrams, and short text snippets.
 - Inspect the HyperFrames composition before rendering.
 - Integrate the thumbnail as video frame 0, not only as MP4 cover art.
+
+## Mareike Brand Setup
+
+Use `skills/mareike-marketing-init/` when a project needs initial styling. Mareike must not require a brandbook. It can create a project-local style system from exact colors, color names, mood words, screenshots, logos, a website, brand notes, or a plain user description.
+
+Project-local brand files live in `.mareike-marketing/`:
+
+- `brand-profile.json`: approved editable profile.
+- `brand-profile.normalized.json`: deterministic normalized output from the script.
+- `brand.generated.css`: generated CSS variables for HyperFrames templates.
+- `brand-context.md`: audience, tone, CTA, claim, and visual guidance.
+- `brand-source-report.md`: evidence, assumptions, confidence, and open questions.
+- `style-preview.html`: first approval surface for colors, cards, captions, and CTA.
+
+When a project brand profile exists, generate `brand.generated.css` in every copied HyperFrames job template before `build-data.mjs`:
+
+```bash
+MAREIKE_MARKETING_SKILL_DIR="${MAREIKE_MARKETING_SKILL_DIR:-${CONTENT_GENERATOR_SKILL_DIR:-/path/to/mareike-marketing-content-generator}}"
+
+node "$MAREIKE_MARKETING_SKILL_DIR/scripts/apply-brand-profile.mjs" \
+  --profile ../.mareike-marketing/brand-profile.json \
+  --out brand.generated.css \
+  --config edit-config.json
+```
+
+If the user gives only mood words or rough colors, Mareike should synthesize 2-3 style directions, generate `style-preview.html`, and ask for approval before treating the profile as final. If the user gives exact color anchors, preserve them unless contrast or mobile readability fails.
 
 ## German TTS Script Preparation
 
@@ -66,6 +96,8 @@ Use German TTS as a tool option when the job has German text that needs spoken a
 ## Director-Led Production
 
 Use `references/director-cutter-workflow.md` as the operating model for non-trivial jobs. This workflow defines the director, cutter, director-owned playbook, section task contract, director review artifact, hard QA rules, and final fusion gate.
+
+Before the director starts initial planning, ingest the essential director notes in `references/director-cutter-workflow.md`; apply them to the hook, problem framing, audience identity, transformation, and first-step CTA.
 
 Roles:
 
@@ -102,9 +134,10 @@ Use `references/vibeperform/` as the default brand and production reference pack
 Default precedence:
 
 1. Use explicit user instructions for the current job.
-2. Use job-specific brand/style/source files when provided.
-3. Use `references/vibeperform/` for Vibeperform defaults.
-4. Use a clean generic short-form style only when the user clearly does not want Vibeperform styling.
+2. Use `.mareike-marketing/brand-profile.json` and `.mareike-marketing/brand-context.md` when present.
+3. Use job-specific brand/style/source files when provided.
+4. Use `references/vibeperform/` for Vibeperform defaults.
+5. Use a clean generic short-form style only when the user clearly does not want Vibeperform styling.
 
 ## Visual Template Previews
 
@@ -165,7 +198,8 @@ All remote pages, arbitrary HTML, and external visual assets must be converted o
 Use `assets/templates/hyperframes/vibeperform-caption-edit/` as the canonical reusable template for captioned short-form edits unless the user provides a more specific template. Resolve the template path from the installed skill directory, then copy these files into the job `hyperframes/` directory:
 
 ```bash
-TEMPLATE_DIR="${CONTENT_GENERATOR_SKILL_DIR}/assets/templates/hyperframes/vibeperform-caption-edit"
+MAREIKE_MARKETING_SKILL_DIR="${MAREIKE_MARKETING_SKILL_DIR:-${CONTENT_GENERATOR_SKILL_DIR:-/path/to/mareike-marketing-content-generator}}"
+TEMPLATE_DIR="${MAREIKE_MARKETING_SKILL_DIR}/assets/templates/hyperframes/vibeperform-caption-edit"
 
 cp "$TEMPLATE_DIR/index.html" .
 cp "$TEMPLATE_DIR/styles.css" .
@@ -173,9 +207,12 @@ cp "$TEMPLATE_DIR/caption-engine.js" .
 cp "$TEMPLATE_DIR/snippet-layers.js" .
 cp "$TEMPLATE_DIR/build-data.mjs" .
 cp "$TEMPLATE_DIR/caption-overrides.json" .
+cp "$TEMPLATE_DIR/brand.generated.css" .
 ```
 
 Use `caption-groups.example.json` and `edit-config.example.json` as shape references only; generate job-specific `caption-groups.json` and `edit-config.json`.
+
+If a Mareike project brand profile exists, generate `brand.generated.css` and patch `edit-config.json` before running `build-data.mjs`.
 
 For premium gradient cards and abstract backgrounds, read `references/vibeperform/premium-gradient-rules.md` and `assets/templates/hyperframes/vibeperform-caption-edit/premium-gradient-template-spec.md` before configuring those layers.
 
@@ -224,7 +261,7 @@ Use this path when the user provides one raw vertical or horizontal video and as
 6. Build a concise edit with punch-ins, caption emphasis, proof moments, and callouts only where they support comprehension.
 7. Render a 1080x1920 vertical video, create `thumbnail.png`, integrate it as frame 0, and return `../renders/final_with_thumbnail.mp4`.
 
-If the source is horizontal, crop or reframe around the subject and important screen details. If the source contains screen recordings, zoom only enough to make mobile details readable. For Vibeperform-style single-take edits, use `references/vibeperform/brandbook.md`, `references/vibeperform/content-context.md`, and `references/vibeperform/raw-video-audio-polish-rules.md` as defaults.
+If the source is horizontal, crop or reframe around the subject and important screen details. If the source contains screen recordings, zoom only enough to make mobile details readable. For single-take edits, use the project-local Mareike brand profile first. Use `references/vibeperform/brandbook.md`, `references/vibeperform/content-context.md`, and `references/vibeperform/raw-video-audio-polish-rules.md` only as fallback defaults.
 
 ## Production Process
 
@@ -283,6 +320,15 @@ When using the fixed caption-edit template, copy the bundled reusable template i
 caption-groups.json
 edit-config.json
 data.generated.js
+```
+
+If `.mareike-marketing/brand-profile.json` exists, generate the brand CSS before lint, inspect, or render:
+
+```bash
+node "$MAREIKE_MARKETING_SKILL_DIR/scripts/apply-brand-profile.mjs" \
+  --profile ../.mareike-marketing/brand-profile.json \
+  --out brand.generated.css \
+  --config edit-config.json
 ```
 
 Build the wrapper before lint, inspect, or render:
@@ -367,8 +413,8 @@ After rendering, create and integrate the thumbnail.
 Example integration flow:
 
 ```bash
-CONTENT_GENERATOR_SKILL_DIR="${CONTENT_GENERATOR_SKILL_DIR:-/path/to/content-generator}"
-VIDEO_THUMBNAIL_SCRIPT="${VIDEO_THUMBNAIL_SCRIPT:-$CONTENT_GENERATOR_SKILL_DIR/skills/video-thumbnail/scripts/create_thumbnail.py}"
+CONTENT_GENERATOR_SKILL_DIR="${CONTENT_GENERATOR_SKILL_DIR:-/path/to/mareike-marketing-content-generator}"
+VIDEO_THUMBNAIL_SCRIPT="${VIDEO_THUMBNAIL_SCRIPT:-$CONTENT_GENERATOR_SKILL_DIR/skills/mareike-marketing-video-thumbnail/scripts/create_thumbnail.py}"
 
 python3 "$VIDEO_THUMBNAIL_SCRIPT" ../renders/final.mp4 \
   --format portrait \
@@ -436,5 +482,5 @@ Before returning the job:
 ## Stop Conditions
 
 - Stop and ask for the source video if no usable footage or media file was provided.
-- Stop and ask for direction if the user requires a brand identity other than Vibeperform and no brand source or style notes are available.
+- If no project brand exists and styling matters, use `mareike-marketing-init` to synthesize a style from the user's rough description instead of blocking on a brandbook.
 - Stop and ask for inspection if the final composition cannot be inspected visually.
