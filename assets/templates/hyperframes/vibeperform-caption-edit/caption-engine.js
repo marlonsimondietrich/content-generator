@@ -44,6 +44,7 @@
       top: numberOr(caption.top, 1038),
       height: numberOr(caption.height, 388),
       sidePadding: numberOr(caption.sidePadding, 62),
+      panel: caption.panel === true,
       colors: {
         fill: caption.fill || "#ffffff",
         accent: caption.accent || "#a855f7",
@@ -53,6 +54,7 @@
   }
 
   function applyStageStyle(stage, style) {
+    stage.classList.toggle("caption-stage--panel", style.panel);
     stage.style.top = style.top + "px";
     stage.style.height = style.height + "px";
     stage.style.paddingLeft = style.sidePadding + "px";
