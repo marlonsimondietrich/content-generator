@@ -1,6 +1,8 @@
-# Director And Cutter Workflow
+# Director, Cutter, And Critic Workflow
 
-This workflow turns `mareike-marketing-content-generator` from a single production checklist into a director-led production loop. Use it whenever the job includes more than a trivial one-shot caption render, and always use it when the user provides multiple materials, video sections, brand context, URLs, screenshots, scripts, or requested visual inserts.
+This workflow turns `mareike-marketing-content-generator` from a single production checklist into a director-led production loop with an independent, low-context final critic gate. Use it whenever the job includes more than a trivial one-shot caption render, and always use it when the user provides multiple materials, video sections, brand context, URLs, screenshots, scripts, or requested visual inserts.
+
+Use `visual-composition-rules.md` as the shared source of truth for caption surfaces, adaptive peer-card rows, semantic media selection, and moving source insets. Apply the rules to the current material; never copy filenames, timestamps, or coordinates from an earlier job.
 
 ## Roles
 
@@ -60,6 +62,7 @@ Responsibilities:
 - Request or create transcripts when the message cannot be understood reliably from the video alone.
 - Write the source notes, concept, message hierarchy, script, section structure, visual strategy, and QA bar.
 - Decide which supplied material supports each message beat.
+- Classify each supplied video as `raw-video`, `screen-recording`, or `rendered-output` before assigning it to a beat.
 - Create the director-owned playbook before the cutter starts production.
 - Issue approved section tasks to the cutter.
 - Review every section output before it can move into final assembly.
@@ -75,12 +78,44 @@ Responsibilities:
 
 - Use the approved section task as the source of truth.
 - Use the bundled HyperFrames template, snippet layers, preview assets, caption rules, and thumbnail tools.
+- Preserve the director's semantic media role: a requested original/raw recording may not be substituted with a screen recording or rendered output.
 - Build only the section or fusion task assigned by the director.
 - Keep implementation changes inside the approved creative direction.
 - Report technical constraints, timing problems, missing assets, or better execution options back to the director instead of changing the concept silently.
 - Provide section outputs, preview frames, logs, and notes back to the director for review.
 
 The cutter must not change the script, hook, concept, section order, key claim, or visual purpose without a revised director task.
+
+### Critic
+
+The critic watches the final result as an independent acceptance gate in a fresh Codex subagent context.
+
+The critic is not a second director and not a cutter. It does not rewrite the concept, script, hook, section order, or visual strategy. Its job is to catch obvious publish blockers in the actual deliverables before the user receives the result as ready to post.
+
+The critic should start with almost no production context. In Codex, spawn the critic subagent with `fork_context: false` or omit `fork_context`; do not set `fork_context: true`, because that would copy the director/cutter thread history into the critic. The director gives the critic a minimal critic session packet, not the full project history.
+
+The critic session packet may include only:
+
+- Paths to `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, frame-0/frame-1 evidence, render metadata, logs, sampled screenshots, and inspect output.
+- Expected output requirements: 1080x1920, thumbnail at frame 0, real video at frame 1, no duration growth, audio present and in sync, mobile-readable captions and inserts.
+- The critic checklist and the expected report shape.
+
+The first critic pass must not receive the director playbook, section tasks, script rationale, creative concept notes, prior revision history, or director approval state. If the critic flags a concern that depends on intent, the director resolves that after receiving the report.
+
+Responsibilities:
+
+- Inspect `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, frame-0/frame-1 evidence, sampled frames, render logs, and any preview screenshots used for final acceptance.
+- Check for missing deliverables, wrong dimensions, missing thumbnail integration, wrong frame 0, wrong publishable output path, duration/frame-count drift, missing audio, and shifted audio.
+- Check visible layout sanity: tiles, cards, screenshots, callouts, captions, faces, proof details, and CTA must appear in intentional places, not random positions, off-canvas, clipped, detached from their beat, or layered over each other.
+- Check asset loading: images, HTML captures, URL screenshots, snippets, and generated assets must not render as blank, broken, stale placeholder, or remote-load failure content.
+- Check mobile readability: primary text, proof details, captions, and thumbnail title must be readable at 1080x1920.
+- Check that captions have no unapproved large backing panel, 2-4 peer cards form one equal-width row, and any original/raw-video demonstration uses the correct moving source asset.
+- For every moving source inset, inspect start, middle, and end frames for stale frames, bad crops, face obstruction, or an incorrect source.
+- Record a blunt verdict in `11_critic-report.md`: `passed`, `revision-required`, or `blocked`.
+- Send the report to the director. The critic does not contact the cutter directly.
+- Route defects precisely for the director: execution/layout/media defects should become cutter revisions; creative/message conflicts should become director decisions.
+
+The critic may block delivery, but it does not silently fix the video. If the critic finds a core publish blocker, the director converts the finding into a cutter task; only non-blocking concerns may receive a documented director override.
 
 ## Job Artifacts
 
@@ -98,8 +133,8 @@ Required sections:
 - `Audience And Tone`: who the video is for, what they should feel or understand, and the tone guardrails.
 - `Script`: the approved spoken or on-screen script. This is owned by the director.
 - `Section Map`: each section id, timing target, script beat, message purpose, source material, planned visuals, and transition intent.
-- `Visual Evidence Map`: every insert candidate with source, role, supported beat, local render-safe path plan, and readability notes.
-- `Caption Strategy`: caption language, emphasis terms, safe zone, and maximum 4 words per line.
+- `Visual Evidence Map`: every insert candidate with source, semantic role (`raw-video`, `screen-recording`, `rendered-output`, `process-structure`, or `style-proof`), supported beat, intended mode (full frame, overlay, or moving inset), local render-safe path plan, and readability notes.
+- `Caption Strategy`: caption language, emphasis terms, safe zone, maximum 4 words per line, and any documented reason for enabling a backing panel. Text-only is the default.
 - `Thumbnail Strategy`: source frame or visual idea, title text, accent words, and face/product/proof requirement.
 - `German TTS Option`: use only when there is German text to speak and no original audio for it, or when the user explicitly asks for German TTS.
 - `Director QA Rules`: job-specific additions to the hard QA rules below.
@@ -115,11 +150,11 @@ Each task must include:
 - `Approval`: `approved-for-cutter` before work starts.
 - `Script Beat`: exact script lines or transcript range this section implements.
 - `Message Purpose`: why this section exists.
-- `Source Inputs`: videos, audio, transcript rows, screenshots, URLs, images, or generated assets allowed for this task.
+- `Source Inputs`: videos, audio, transcript rows, screenshots, URLs, images, or generated assets allowed for this task, with semantic role for each video.
 - `Timing Range`: intended start, end, and max duration.
 - `Cutter Goal`: concrete execution outcome, not vague style guidance.
 - `Required Visuals`: approved layers, assets, proof inserts, captions, punch-ins, callouts, or transition.
-- `Forbidden Changes`: script, claim, order, visual meaning, unapproved extra inserts, and unapproved overlaps.
+- `Forbidden Changes`: script, claim, order, visual meaning, semantic media substitution, unapproved caption panels, unapproved extra inserts, and unapproved overlaps.
 - `QA Gates`: the section-specific checks the director will review.
 - `Expected Cutter Output`: section render path, preview frame paths, updated `edit-config.json` entries, notes, or logs.
 
@@ -139,6 +174,25 @@ Each review entry must include:
 - `Required Revisions`: exact changes for the cutter, or `none`.
 
 Final fusion is allowed only when every section listed in the playbook has a director review decision of `approved`.
+
+### `11_critic-report.md`
+
+Critic-owned final acceptance record. Create or update it from the fresh critic session after the final package exists, including `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, and frame-0/frame-1 evidence.
+
+Each critic report must include:
+
+- `Reviewed Deliverables`: exact paths for final video, thumbnail, frame evidence, logs, sampled screenshots, and any inspect output.
+- `Context Received`: confirm the critic received only the minimal critic session packet, or list any extra context that was provided.
+- `Verdict`: `passed`, `revision-required`, or `blocked`.
+- `Blocking Defects`: concrete defects with file/path, timestamp or frame, symptom, and expected correction.
+- `Thumbnail And Frame-0 Check`: thumbnail existence, dimensions, readability, frame 0, frame 1, and publishable output path.
+- `Layout Sanity Check`: visible placement of captions, tiles, cards, screenshots, inserts, faces, proof details, CTA, and safe-zone elements.
+- `Asset And Caption Check`: missing assets, broken captures, placeholder content, caption collisions, mobile readability, and safe zones.
+- `Audio And Duration Check`: dimensions, duration, frame count, audio presence, and audio sync.
+- `Routing`: `cutter-revision`, `director-decision`, `non-blocking-note`, or `none`.
+- `Final Acceptance`: whether the video can be returned as publishable.
+
+The critic verdict must be `passed` before final delivery unless the director explicitly documents why a concern is non-blocking in `10_director-review.md`.
 
 ## Production Loop
 
@@ -168,21 +222,35 @@ Final fusion is allowed only when every section listed in the playbook has a dir
    - Apply only the requested changes.
    - Return the revised section for another director review.
 
-6. Final fusion
+6. Final fusion and package creation
    - The cutter may fuse sections only after all sections are director-approved.
    - The fusion task includes final transitions, final audio alignment, final captions, `../renders/final.mp4`, `thumbnail.png`, and `../renders/final_with_thumbnail.mp4`.
+   - The cutter must also return frame-0/frame-1 evidence, render metadata, and any sampled frames needed for final acceptance.
 
-7. Final director review
+7. Critic acceptance
+   - In Codex, start a fresh critic subagent with `fork_context: false` or omitted.
+   - Give it only the minimal critic session packet, not the director playbook, section tasks, script rationale, or revision history.
+   - The critic reviews the complete final package in `11_critic-report.md` or returns a report the director stores there.
+   - The critic sends feedback to the director.
+   - If the verdict is `revision-required` or `blocked`, the director turns core publish blockers into a focused cutter revision task; only non-blocking concerns may receive a documented override.
+   - Do not treat the output as publishable while a critic blocker is unresolved.
+
+8. Final director sign-off
    - The director reviews the complete video and thumbnail.
-   - The job is complete only after final director approval and technical verification pass.
+   - The director checks the critic report before final approval.
+   - The job is complete only after final director approval, critic acceptance, and technical verification pass.
 
-## Hard Director QA Rules
+## Hard Workflow QA Rules
 
 These rules are mandatory unless the director explicitly approves an exception in the playbook or review artifact.
 
 - No added visual may overlap another added visual.
 - No caption may collide with an added visual, face, product, proof detail, CTA, or platform UI safe zone.
 - No graphical insert is allowed without a clear message purpose tied to a script beat.
+- Captions are text-only unless an explicit user request, approved brand rule, or documented readability check justifies a backing panel.
+- Two to four peer steps must form one equal-width row across the usable screen width; the visible item count controls the columns.
+- Original/raw-video language must map to an actual `raw-video` asset, never a `screen-recording` or `rendered-output` substitute.
+- If the main speaker and original footage must remain visible together, the raw footage is a short moving inset at approximately 25-35% width; inspect its start, middle, and end frames.
 - Every section must map to a script beat in the director playbook.
 - Every visual insert must have a source, role, timing range, and local render-safe path.
 - Final fusion may use only director-approved sections.
@@ -192,6 +260,7 @@ These rules are mandatory unless the director explicitly approves an exception i
 - Inserted text, page screenshots, URL cards, labels, diagrams, and proof details must be readable on a 1080x1920 mobile render.
 - Preserve faces, gestures, product details, proof visuals, and natural intent unless the director explicitly approves a cover, crop, or replacement.
 - Section renders and final renders must pass visual inspection, not only command-line validation.
+- A final package with a missing thumbnail, missing `final_with_thumbnail.mp4`, wrong frame 0, wrong dimensions, missing audio, shifted audio, blank frames, broken assets, random/off-canvas tiles, unreadable primary text, or major safe-zone collision is not publishable until the critic passes it after correction.
 
 ## German TTS Option
 

@@ -106,8 +106,22 @@ body {
   overflow: visible;
 }
 
+.caption-stage::before {
+  content: none;
+}
+
+.caption-stage.caption-stage--panel::before {
+  content: "";
+  position: absolute;
+  inset: 18px 24px;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(5, 8, 22, 0.52), rgba(5, 8, 22, 0.76));
+  box-shadow: 0 20px 58px rgba(2, 6, 23, 0.24);
+}
+
 .caption-group {
   position: absolute;
+  z-index: 1;
   width: 100%;
   max-width: 980px;
   text-align: center;
@@ -210,18 +224,18 @@ body {
 }
 
 .vp-process-steps {
-  left: 58px;
-  right: 58px;
+  left: 54px;
+  right: 54px;
   top: 166px;
   z-index: 5;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--vp-step-count, 4), minmax(0, 1fr));
   gap: 12px;
 }
 
 .vp-step {
-  min-height: 88px;
-  padding: 15px 14px;
+  min-height: 112px;
+  padding: 20px 18px;
   border-radius: 18px;
   background: rgba(248, 250, 252, 0.9);
   color: var(--vp-black);
@@ -231,7 +245,7 @@ body {
 .vp-step__index {
   display: block;
   color: var(--vp-purple);
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1;
 }
@@ -239,7 +253,7 @@ body {
 .vp-step__label {
   display: block;
   margin-top: 8px;
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 720;
   line-height: 1.02;
 }

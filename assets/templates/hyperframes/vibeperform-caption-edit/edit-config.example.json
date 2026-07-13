@@ -6,6 +6,7 @@
   "stylePreset": "vibeperform-purple",
   "brandCss": "brand.generated.css",
   "caption": {
+    "panel": false,
     "baseFontSize": 78,
     "minFontSize": 48,
     "maxWidth": 930,
@@ -159,7 +160,7 @@
       "id": "steps",
       "start": 2.1,
       "end": 4.2,
-      "steps": ["Analyse", "Workshop", "Prototyp", "Umsetzung"],
+      "steps": ["Director", "Creator", "Critic"],
       "enabled": false
     },
     {

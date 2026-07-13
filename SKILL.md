@@ -23,7 +23,8 @@ Bundled reusable assets:
 - Mareike brand profile schema: `references/brand-profile-schema.md`
 - Mareike brand apply script: `scripts/apply-brand-profile.mjs`
 - Mareike init skill: `skills/mareike-marketing-init/`
-- Director/cutter production workflow: `references/director-cutter-workflow.md`
+- Director/cutter/critic production workflow: `references/director-cutter-workflow.md`
+- Flexible visual composition rules: `references/visual-composition-rules.md`
 - HyperFrames caption-edit template: `assets/templates/hyperframes/vibeperform-caption-edit/`
 - Visual preview PNGs for cards and overlays: `assets/template-previews/`
 - Companion thumbnail skill: `skills/mareike-marketing-video-thumbnail/`
@@ -48,10 +49,11 @@ Runtime tools:
 Input processes:
 
 - If `.mareike-marketing/brand-profile.json` is missing and the user wants a new brand style, run or recommend `mareike-marketing-init` before production.
-- Run the director/cutter workflow when the job needs creative direction, section work, reviews, or final fusion.
+- Run the director/cutter/critic workflow when the job needs creative direction, section work, reviews, final fusion, or final publishable-output acceptance.
 - Generate a word-level transcript when the user provides only a raw video take.
 - Group captions into short mobile-readable lines.
 - Scan supporting context assets when provided, such as images, URLs, HTML, screenshots, PDFs, diagrams, and short text snippets.
+- Classify every video input by semantic role (`raw-video`, `screen-recording`, or `rendered-output`) before assigning it to a spoken beat.
 - Inspect the HyperFrames composition before rendering.
 - Integrate the thumbnail as video frame 0, not only as MP4 cover art.
 
@@ -95,7 +97,7 @@ Use German TTS as a tool option when the job has German text that needs spoken a
 
 ## Director-Led Production
 
-Use `references/director-cutter-workflow.md` as the operating model for non-trivial jobs. This workflow defines the director, cutter, director-owned playbook, section task contract, director review artifact, hard QA rules, and final fusion gate.
+Use `references/director-cutter-workflow.md` as the operating model for non-trivial jobs. This workflow defines the director, cutter, critic, director-owned playbook, section task contract, director review artifact, critic acceptance report, hard QA rules, and final fusion gate.
 
 Before the director starts initial planning, ingest the essential director notes in `references/director-cutter-workflow.md`; apply them to the hook, problem framing, audience identity, transformation, and first-step CTA.
 
@@ -104,21 +106,32 @@ Roles:
 - The director owns the project, source notes, concept, script, message structure, section map, visual strategy, thumbnail strategy, QA rules, approvals, and final decision.
 - The cutter executes only director-approved section briefs using HyperFrames, the bundled template, visual snippets, captions, render tooling, and thumbnail tooling.
 - The cutter must not change the script, hook, concept, section order, claims, or visual purpose without a revised director task.
+- In Codex, run the critic as a separate subagent with `fork_context: false` or omitted, so it starts with only the critic prompt instead of the director/cutter thread history. Give the critic only a minimal critic session packet: deliverable paths, expected format, frame evidence paths, logs or sampled screenshots, and the critic checklist.
+- Do not give the critic the director playbook, section tasks, script rationale, creative intent, prior revision history, or director approval notes before the first critic pass. The point is fresh-eye final-output acceptance, not plan compliance.
+- The critic independently inspects the final deliverables for obvious publish blockers such as missing thumbnail, wrong frame 0, broken assets, random/off-canvas tiles, unreadable text, bad safe-zone collisions, blank frames, wrong dimensions, or shifted/missing audio.
+- The critic does not rewrite the concept or script. If the critic finds a core publish blocker, the director turns it into a focused cutter revision; only non-blocking concerns may receive a documented director override.
+- The critic sends feedback to the director, not directly to the cutter. The director owns triage, override decisions, and revised cutter tasks.
 
-Required director artifacts for persistent project folders:
+Required workflow artifacts for persistent project folders:
 
 - `08_director-playbook.md`: source material review, director notes, concept, script, section map, visual evidence map, caption strategy, thumbnail strategy, German TTS option, QA rules, and approval state.
 - `09_section-tasks.md`: formal cutter task contract for each section, including script beat, message purpose, timing, source inputs, required visuals, forbidden changes, QA gates, and expected output.
 - `10_director-review.md`: review record for every section and final fusion, with decision, message check, script check, visual QA, technical QA, and required revisions.
+- `11_critic-report.md`: final-output acceptance record from the fresh critic session, with context received, reviewed files, verdict, thumbnail/frame-0 checks, layout sanity checks, asset/caption checks, audio/duration checks, and blocking defects.
 
-Hard director QA rules:
+Hard workflow QA rules:
 
 - No added visual may overlap another added visual unless the director explicitly approves and documents the exception.
 - No caption may collide with an added visual, face, product, proof detail, CTA, or platform UI safe zone.
 - No visual insert is allowed without a clear message purpose tied to a script beat.
+- Captions are text-only by default; a large backing panel requires explicit user, brand, or readability justification.
+- Two to four peer steps use one equal-width row across the usable screen width; the column count follows the number of visible steps.
+- A reference to the original or raw recording must show the actual `raw-video`, never a screen recording or rendered output used as a substitute.
+- When the speaker should stay visible while raw footage is demonstrated, use a short moving `raw-video` inset at roughly 25-35% frame width and inspect its start, middle, and end frames.
 - Every section must map to a script beat in the director playbook.
 - Final fusion may use only director-approved sections.
 - Visual inspection is required for every section and final output; command-line validation alone is not enough.
+- The final deliverable may not be returned as publishable until the critic has passed `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, frame-0/frame-1 evidence, mobile layout sanity, asset loading, and audio/duration checks.
 
 ## Bundled Vibeperform Defaults
 
@@ -166,6 +179,8 @@ Prefer these previews when explaining options such as hook/title cards, process 
 
 Use visual storytelling inserts when the audio explains something that becomes clearer with a concrete visual. Inserts must clarify, prove, compare, structure, or contextualize the spoken point. Do not add them as decoration.
 
+Read `references/visual-composition-rules.md` before choosing captions, peer cards, source footage, or picture-in-picture. Its rules are semantic and layout-driven: derive timing, filenames, and placement from the current material instead of copying a previous job.
+
 Supported insert sources:
 
 - Local images: PNG, JPG, WebP, SVG.
@@ -178,8 +193,9 @@ Visual planning rubric:
 1. What is being explained in this audio segment?
 2. Which part is best shown graphically instead of only captioned?
 3. Which provided asset supports or proves that point?
-4. Should this beat use raw footage, talking-head plus overlay, image proof, URL card, page screenshot, HTML capture, comparison, or abstract explainer animation?
-5. What text or detail must remain readable on a 1080x1920 mobile render?
+4. What semantic role does that asset have: `raw-video`, `screen-recording`, `rendered-output`, `process-structure`, or `style-proof`?
+5. Should this beat use raw footage, talking-head plus overlay, moving source inset, image proof, URL card, page screenshot, HTML capture, comparison, or abstract explainer animation?
+6. What text or detail must remain readable on a 1080x1920 mobile render?
 
 Default layer choices:
 
@@ -245,6 +261,7 @@ When supporting context assets exist, build an asset map before writing the edit
 - Original source path or URL.
 - Local render-safe path inside the job folder.
 - Asset type: `image`, `url`, `html`, `screenshot`, `diagram`, `data`, or `text`.
+- Semantic role: `raw-video`, `screen-recording`, `rendered-output`, `process-structure`, or `style-proof`.
 - Intended role: `proof`, `context`, `definition`, `step`, `comparison`, or `cta`.
 - The spoken segment or storyboard beat it supports.
 - Whether it needs capture, conversion, cropping, redaction, or simplification before render.
@@ -267,7 +284,7 @@ If the source is horizontal, crop or reframe around the subject and important sc
 
 ### 1. Plan
 
-For non-trivial jobs, first read `references/director-cutter-workflow.md` and create or update `08_director-playbook.md`, `09_section-tasks.md`, and `10_director-review.md`. The old `08_content-edit-plan.md` may still be created for compatibility, but the director playbook is the source of truth for script, concept, section structure, and approval state.
+For non-trivial jobs, first read `references/director-cutter-workflow.md` and create or update `08_director-playbook.md`, `09_section-tasks.md`, `10_director-review.md`, and `11_critic-report.md` as the job reaches final acceptance. The old `08_content-edit-plan.md` may still be created for compatibility, but the director playbook is the source of truth for script, concept, section structure, and approval state.
 
 Before building, determine:
 
@@ -340,6 +357,9 @@ node build-data.mjs --captions caption-groups.json --config edit-config.json --o
 ### 3. Edit
 
 - Make the first 1.5 seconds visually and verbally clear.
+- Keep captions text-only by default (`caption.panel` omitted or `false`). Enable a large panel only when the director records the reason.
+- Render 2-4 peer cards as one adaptive equal-width row across the usable width; do not preserve empty fourth columns or undersized fixed cards.
+- Select video inserts by semantic role. For an original/raw-video beat, use the actual raw recording and keep the speaker visible with a small moving inset when both views matter.
 - Keep captions short, mobile-readable, and away from faces and Instagram UI.
 - Use 2 to 4 words per caption line. Never show more than 4 words on one caption line.
 - Emphasize only important words, such as product names, proof terms, outcomes, or concept-specific vocabulary.
@@ -465,11 +485,53 @@ ffmpeg -y \
   ../checks/with-thumbnail-frame1.png
 ```
 
+### 7. Critic Acceptance
+
+After `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, and frame-0/frame-1 evidence exist, start a fresh critic subagent in Codex with `fork_context: false` or omitted. The director should give that critic only the minimal critic session packet and ask it to update `11_critic-report.md` or return a report the director copies into `11_critic-report.md`.
+
+The critic session packet should include only:
+
+- Paths to `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, frame-0/frame-1 evidence, render metadata, logs, and sampled screenshots.
+- Expected output requirements: 1080x1920, thumbnail at frame 0, real video at frame 1, no duration growth, audio present and in sync, mobile-readable captions and inserts.
+- The critic checklist from this section.
+
+Do not include the director playbook, section tasks, script rationale, creative concept notes, prior revision history, or approval state in the first critic pass. If the critic flags something that may depend on intent, the director can resolve it after receiving the report.
+
+The critic pass is a blunt final-output check, not a creative rewrite. It should catch the issues a viewer or uploader would notice immediately:
+
+- Missing, unreadable, wrong-size, or visually broken `thumbnail.png`.
+- Frame 0 is not the thumbnail, or frame 1 is not already the real video.
+- `../renders/final_with_thumbnail.mp4` is missing, wrong size, longer than intended, silent, or audio-shifted.
+- Tiles, cards, callouts, stickers, screenshots, or captions appear in random positions, off-canvas, clipped, duplicated, or detached from their intended beat.
+- Any major text, face, product, proof detail, CTA, or platform-safe-zone element is blocked by another layer.
+- Remote assets, HTML captures, images, or snippets failed to load and render as blank, placeholder, or broken content.
+- Primary mobile text is too small, too dense, or unreadable at 1080x1920.
+- Captions use an unapproved generic backing panel instead of the text-only default.
+- Two to four peer cards leave empty columns, use inconsistent widths, or fail to use the horizontal safe width.
+- A spoken reference to an original/raw recording shows a screen recording, rendered output, frozen image, or unrelated asset.
+- A moving source inset fails its start/middle/end samples, covers the speaker, or collides with captions or safe zones.
+- Blank frames, frozen sections, flashing mistakes, wrong crops, or unexpected black bars are visible.
+
+`11_critic-report.md` must include:
+
+- `Reviewed Deliverables`: exact paths for final video, thumbnail, frame evidence, logs, and any sampled screenshots.
+- `Context Received`: confirm the critic received only the minimal critic session packet, or list any extra context that was provided.
+- `Verdict`: `passed`, `revision-required`, or `blocked`.
+- `Blocking Defects`: concrete defects with file/path, timestamp or frame, and expected correction.
+- `Thumbnail And Frame-0 Check`: thumbnail dimensions, frame 0, frame 1, and publishable output path.
+- `Layout Sanity Check`: visible placement of captions, tiles, inserts, faces, proof details, and CTA.
+- `Asset And Caption Check`: missing assets, broken captures, caption collisions, readability, and safe zones.
+- `Audio And Duration Check`: dimensions, duration/frame count, audio presence, and audio sync.
+- `Routing`: whether the issue goes back to the cutter as an execution fix or to the director as a creative decision.
+
+The critic returns `11_critic-report.md` to the director. If the critic verdict is `revision-required` or `blocked`, do not return the output as publishable. The director must convert core publish blockers into a focused cutter revision task; only non-blocking concerns may receive a documented override in `10_director-review.md` before final delivery.
+
 ## Verification
 
 Before returning the job:
 
 - Confirm every section used in final fusion is director-approved in `10_director-review.md`.
+- Confirm `11_critic-report.md` exists and has a `passed` verdict, or a director-documented override for a non-blocking concern.
 - Confirm `thumbnail.png` is 1080x1920.
 - Confirm frame 0 is the thumbnail.
 - Confirm frame 1 is already the actual video.

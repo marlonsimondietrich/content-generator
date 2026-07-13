@@ -149,7 +149,10 @@
   function mountProcessSteps(stage, layer) {
     var el = appendLayer(stage, layer, "vp-process-steps");
     var steps = Array.isArray(layer.steps) && layer.steps.length ? layer.steps : ["Trend", "Marke", "Idee", "Script"];
-    steps.slice(0, 4).forEach(function (step, index) {
+    var visibleSteps = steps.slice(0, 4);
+    el.style.setProperty("--vp-step-count", String(Math.max(1, visibleSteps.length)));
+    el.setAttribute("data-step-count", String(visibleSteps.length));
+    visibleSteps.forEach(function (step, index) {
       var item = createElement("div", "vp-step");
       item.appendChild(createElement("span", "vp-step__index", "0" + (index + 1)));
       item.appendChild(createElement("span", "vp-step__label", safeText(step)));

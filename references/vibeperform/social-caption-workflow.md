@@ -236,6 +236,7 @@ Datei speichern als `edit-config.json`. Sie enthaelt Dauer, Medienpfade, Caption
   "videoFit": "cover",
   "stylePreset": "vibeperform-purple",
   "caption": {
+    "panel": false,
     "baseFontSize": 78,
     "minFontSize": 48,
     "maxWidth": 930,
@@ -286,6 +287,8 @@ Verfuegbare Snippet-Layer:
 - `comparison-panel` - before/after or claim/evidence split
 
 Layer beim Iterieren mit `"enabled": false` deaktivieren, statt die Struktur komplett zu loeschen.
+
+`caption.panel` bleibt standardmaessig `false`. Bei `process-steps` bestimmen die tatsaechlich sichtbaren 2-4 Schritte die Spaltenzahl; sie stehen gleich breit in einer Zeile. Fuer Originalvideo-Einblendungen gelten die semantischen Auswahl- und PiP-Regeln in `../visual-composition-rules.md`.
 
 Wenn Kontext-Assets wie URLs, HTML, Screenshots, Diagramme oder Bilder vorhanden sind, zuerst eine Asset-Map erstellen. Jede visuelle Einblendung braucht Quelle, lokalen Render-Pfad, Rolle, Audio-Zeitfenster, Layer-Typ und Safe-Zone-Notiz. Remote-Seiten und HTML vor dem finalen Render als lokale Assets erfassen; HyperFrames soll nicht von Live-Netzwerkzugriff abhaengen.
 

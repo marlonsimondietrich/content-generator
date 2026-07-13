@@ -2,6 +2,8 @@
 
 This file stores reusable visual rules for Vibeperform Reels. Use it during `mareike-marketing-content-generator` planning and HyperFrames production, especially when planning transitions, kinetic captions, snippet layers, and motion blocks.
 
+For caption surfaces, adaptive peer-card rows, semantic media selection, and moving source insets, also apply `../visual-composition-rules.md`. In particular, captions are text-only by default; do not add a large backing rectangle unless the user, approved brand system, or a documented readability test requires it.
+
 ## Motion Transition Rules
 
 ### Match-Cut Pacing: 1:2 Rule

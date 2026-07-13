@@ -49,6 +49,12 @@ node build-data.mjs --captions caption-groups.json --config edit-config.json --o
 
 This command writes `data.generated.js` and updates only the static duration/media attributes in the copied `index.html`.
 
+## Composition Defaults
+
+- Captions are text-only by default. Omit `caption.panel` or set it to `false`; use `true` only when an approved design or a documented readability problem requires a backing panel.
+- `process-steps` accepts 2-4 peer items and automatically creates the same number of equal-width columns across the usable frame width.
+- A moving source-video inset is a media-compositing operation, not a static snippet layer. Create it before HyperFrames with `scripts/compose-video-inset.mjs`, using the semantically correct raw recording as the inset source.
+
 If `.mareike-marketing/brand-profile.json` exists for the project, generate the local brand CSS before building or rendering:
 
 ```bash

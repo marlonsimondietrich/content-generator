@@ -2,11 +2,13 @@
 
 Mareike Marketing creates branded short-form videos from prepared assets or a single raw video take. The package includes:
 
-- `mareike-marketing-content-generator`: director-led Reel/Short/TikTok production with HyperFrames, captions, overlays, thumbnail integration, and `final_with_thumbnail.mp4`.
+- `mareike-marketing-content-generator`: director-led Reel/Short/TikTok production with HyperFrames, captions, overlays, thumbnail integration, low-context critic acceptance, and `final_with_thumbnail.mp4`.
 - `mareike-marketing-init`: project setup for brand styling from a brandbook, website, logo, screenshot, exact colors, mood words, or a plain user description.
 - `mareike-marketing-video-thumbnail`: bundled thumbnail helper for social cover images.
 
 Vibeperform remains the bundled fallback brand. New projects should run Mareike init first when they need their own colors, typography, tone, caption styling, cards, and CTA.
+
+The content generator also includes flexible composition defaults: text-only captions, adaptive 2-4-card rows, semantic distinction between raw footage, screen recordings, and rendered output, plus a reusable moving source-video inset helper.
 
 ## Installation
 
@@ -82,7 +84,7 @@ It creates project-local files:
 Run:
 
 ```text
-Use $mareike-marketing-content-generator to run the director-led workflow and turn my raw take or prepared assets into a branded vertical video with captions, thumbnail, and final_with_thumbnail.mp4.
+Use $mareike-marketing-content-generator to run the director-led workflow with low-context final critic acceptance and turn my raw take or prepared assets into a branded vertical video with captions, thumbnail, and final_with_thumbnail.mp4.
 ```
 
 The content generator uses this precedence:
@@ -100,6 +102,7 @@ Typical production outputs:
 - `08_director-playbook.md`
 - `09_section-tasks.md`
 - `10_director-review.md`
+- `11_critic-report.md`
 - HyperFrames job files
 - `caption-groups.json`
 - `edit-config.json`
