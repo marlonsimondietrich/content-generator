@@ -6,6 +6,12 @@ For caption surfaces, adaptive peer-card rows, semantic media selection, and mov
 
 ## Motion Transition Rules
 
+### Pre-Hidden Entrance Rule
+
+Every element that animates into a slide must be `opacity: 0` and `visibility: hidden` before the slide can paint. Establish this in static CSS and repeat the start state synchronously with `gsap.set()` before the paused timeline is registered or sought. Do not rely only on a delayed `from()` or `fromTo()` tween. Apply this to every animated heading, label, card, image, icon, divider, button, metric, and decorative element on every slide.
+
+Inspect the exact cut frame and its adjacent frames in addition to normal HyperFrames samples. See `../url-scenes-and-english-tts.md` for the complete pattern.
+
 ### Match-Cut Pacing: 1:2 Rule
 
 For smooth match-cut transitions, make the second motion about twice as long as the first motion.

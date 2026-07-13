@@ -1,4 +1,4 @@
 interface:
   display_name: "Mareike Marketing"
-  short_description: "Create branded short-form videos."
-  default_prompt: "Use $mareike-marketing-content-generator to run the director-led workflow with low-context final critic acceptance and turn my raw take or prepared assets into a branded vertical video with captions, thumbnail, and final_with_thumbnail.mp4."
+  short_description: "Create branded social and URL-sourced promo videos."
+  default_prompt: "Use $mareike-marketing-content-generator to turn my raw take, prepared assets, website, or URL into branded content. Start with a short Mareike conversation to align the goal, audience, desired action, channel, content type, and format; then use target-aware QA, flash-free entrances, Carter for English TTS when needed, and low-context critic acceptance."

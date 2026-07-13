@@ -8,7 +8,7 @@ Mareike Marketing creates branded short-form videos from prepared assets or a si
 
 Vibeperform remains the bundled fallback brand. New projects should run Mareike init first when they need their own colors, typography, tone, caption styling, cards, and CTA.
 
-The content generator also includes flexible composition defaults: text-only captions, adaptive 2-4-card rows, semantic distinction between raw footage, screen recordings, and rendered output, plus a reusable moving source-video inset helper.
+The content generator also includes a delivery-target contract for goal-aware QA, flexible composition defaults, flash-free URL-scene entrances, and Carter VibeVoice as the preferred English TTS voice with automatic model download.
 
 ## Installation
 
@@ -87,6 +87,10 @@ Run:
 Use $mareike-marketing-content-generator to run the director-led workflow with low-context final critic acceptance and turn my raw take or prepared assets into a branded vertical video with captions, thumbnail, and final_with_thumbnail.mp4.
 ```
 
+For a website-derived landscape promo, request the URL and format explicitly, for example: `Turn https://example.com into a 16:9 advertising video with calm entrance animations and English narration.`
+
+At intake, Mareike first has a short conversation with the user: she reflects the proposed goal, audience, channel/content type, and desired action, then asks at most three material questions. After alignment, the director records the Delivery Target. Each deliverable gets its own compact QA Target Card, so a square Instagram carousel, a 9:16 Reel, and a 16:9 YouTube/marketing video are each reviewed against their own purpose and delivery requirements.
+
 The content generator uses this precedence:
 
 1. Current user instructions.
@@ -94,6 +98,8 @@ The content generator uses this precedence:
 3. Job-specific brand/style/source files.
 4. Bundled Vibeperform defaults in `references/vibeperform/`.
 5. Clean generic short-form styling.
+
+For English synthetic narration, use `scripts/generate-carter-english.mjs`. It downloads missing Carter/base GGUF files from `cstr/vibevoice-realtime-0.5b-GGUF` before generation. For custom URL-derived scenes, every animated entrance element must be hidden before the first paint; see `references/url-scenes-and-english-tts.md`.
 
 ## Outputs
 
@@ -108,11 +114,10 @@ Typical production outputs:
 - `edit-config.json`
 - `brand.generated.css`
 - `data.generated.js`
-- `thumbnail.png`
-- `../renders/final.mp4`
-- `../renders/final_with_thumbnail.mp4`
-- `../checks/with-thumbnail-frame0.png`
-- `../checks/with-thumbnail-frame1.png`
+- `../renders/final.mp4` for video or animated targets
+- `../renders/final.png` or ordered `../renders/carousel/slide-XX.png` files for static targets
+- `thumbnail.png` when a cover is requested or required by the target social workflow
+- `../renders/final_with_thumbnail.mp4` and frame-0/frame-1 evidence when thumbnail packaging applies
 
 ## Validation
 

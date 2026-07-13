@@ -4,6 +4,8 @@ This workflow turns `mareike-marketing-content-generator` from a single producti
 
 Use `visual-composition-rules.md` as the shared source of truth for caption surfaces, adaptive peer-card rows, semantic media selection, and moving source insets. Apply the rules to the current material; never copy filenames, timestamps, or coordinates from an earlier job.
 
+Use `delivery-target-and-qa-context.md` before planning. The critic stays low-context, but it must receive the compact QA Target Card so it can judge the intended goal, channel, content type, artifact mode, and format.
+
 ## Roles
 
 ### Director
@@ -58,6 +60,8 @@ Before starting initial work, the director must ingest these essential notes and
 
 Responsibilities:
 
+- Start with the short Mareike alignment conversation from `delivery-target-and-qa-context.md`; reflect the proposed target and ask no more than three material questions per turn.
+- Align and record one Delivery Target per deliverable before approving any cutter task; keep a shared campaign brief only for genuinely shared goal, audience, claim, and CTA context.
 - Review all provided materials as one body of evidence: source videos, transcripts, brand notes, URLs, screenshots, images, documents, previous outputs, and user instructions.
 - Request or create transcripts when the message cannot be understood reliably from the video alone.
 - Write the source notes, concept, message hierarchy, script, section structure, visual strategy, and QA bar.
@@ -96,19 +100,21 @@ The critic should start with almost no production context. In Codex, spawn the c
 
 The critic session packet may include only:
 
-- Paths to `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, frame-0/frame-1 evidence, render metadata, logs, sampled screenshots, and inspect output.
-- Expected output requirements: 1080x1920, thumbnail at frame 0, real video at frame 1, no duration growth, audio present and in sync, mobile-readable captions and inserts.
+- The QA Target Card: content goal, audience, desired action, channel, content type, artifact mode, approved format, duration, audio/caption expectations, packaging, safe zones, and observable success checks.
+- Paths to every required target artifact, metadata, logs, sampled previews, and sequence/transition evidence; for video this includes `../renders/final.mp4` and, when thumbnail packaging applies, `thumbnail.png`, `../renders/final_with_thumbnail.mp4`, and frame-0/frame-1 evidence.
+- Expected output requirements: content goal, channel/content-type behavior, approved dimensions/aspect ratio, readable text and inserts at the intended viewing size, plus applicable duration/audio and packaging rules. Mark video-only checks `not applicable` for static artifacts.
 - The critic checklist and the expected report shape.
 
-The first critic pass must not receive the director playbook, section tasks, script rationale, creative concept notes, prior revision history, or director approval state. If the critic flags a concern that depends on intent, the director resolves that after receiving the report.
+The first critic pass must not receive the full director playbook, section tasks, script rationale, creative concept notes, prior revision history, or director approval state. The QA Target Card is required and is the only goal context. If the critic flags a concern beyond the card, the director resolves that after receiving the report.
 
 Responsibilities:
 
-- Inspect `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, frame-0/frame-1 evidence, sampled frames, render logs, and any preview screenshots used for final acceptance.
-- Check for missing deliverables, wrong dimensions, missing thumbnail integration, wrong frame 0, wrong publishable output path, duration/frame-count drift, missing audio, and shifted audio.
+- Check target alignment: the artifact must fulfill the stated content goal and fit the stated channel, content type, artifact mode, format, and desired action.
+- Inspect every required target artifact and its sampled previews/sequence evidence; for video also inspect transition evidence, render logs, and—when thumbnail packaging applies—`thumbnail.png`, `../renders/final_with_thumbnail.mp4`, and frame-0/frame-1 evidence.
+- Check for missing required deliverables, wrong approved dimensions, wrong publishable output path, applicable duration/frame-count drift, required missing/shifted audio, and—when video thumbnail packaging applies—missing thumbnail integration or wrong frame 0.
 - Check visible layout sanity: tiles, cards, screenshots, callouts, captions, faces, proof details, and CTA must appear in intentional places, not random positions, off-canvas, clipped, detached from their beat, or layered over each other.
 - Check asset loading: images, HTML captures, URL screenshots, snippets, and generated assets must not render as blank, broken, stale placeholder, or remote-load failure content.
-- Check mobile readability: primary text, proof details, captions, and thumbnail title must be readable at 1080x1920.
+- Check target-format readability: primary text, proof details, captions, and any thumbnail title must be readable at the approved dimensions and intended viewing size.
 - Check that captions have no unapproved large backing panel, 2-4 peer cards form one equal-width row, and any original/raw-video demonstration uses the correct moving source asset.
 - For every moving source inset, inspect start, middle, and end frames for stale frames, bad crops, face obstruction, or an incorrect source.
 - Record a blunt verdict in `11_critic-report.md`: `passed`, `revision-required`, or `blocked`.
@@ -127,6 +133,7 @@ Director-owned. Create this before production work.
 
 Required sections:
 
+- `Delivery Target`: content goal, audience, desired action, channel, content type, artifact mode, aspect ratio/canvas, duration/FPS, audio/caption expectations, packaging, safe zones/readability, and success checks. Complete one target per deliverable first; do not invent material missing scope.
 - `Source Material Reviewed`: list every video, transcript, image, URL, document, HTML file, screenshot, brand file, and user instruction used.
 - `Director Notes`: concise observations from the material, including strong moments, weak moments, proof points, risks, and unusable parts.
 - `Message Concept`: one sentence for the core message and one sentence for how the video should transport it.
@@ -137,6 +144,7 @@ Required sections:
 - `Caption Strategy`: caption language, emphasis terms, safe zone, maximum 4 words per line, and any documented reason for enabling a backing panel. Text-only is the default.
 - `Thumbnail Strategy`: source frame or visual idea, title text, accent words, and face/product/proof requirement.
 - `German TTS Option`: use only when there is German text to speak and no original audio for it, or when the user explicitly asks for German TTS.
+- `English TTS Option`: when synthetic English narration is needed, record Carter VibeVoice as the default, the approved spoken script, and the test/final generation settings.
 - `Director QA Rules`: job-specific additions to the hard QA rules below.
 - `Approval State`: pending, approved for cutter, revision required, or final approved.
 
@@ -148,6 +156,7 @@ Each task must include:
 
 - `Task Id`: stable id such as `section-01-hook`.
 - `Approval`: `approved-for-cutter` before work starts.
+- `Delivery Target Requirements`: the applicable goal, channel/content-type behavior, canvas, safe zones, and success checks for this section.
 - `Script Beat`: exact script lines or transcript range this section implements.
 - `Message Purpose`: why this section exists.
 - `Source Inputs`: videos, audio, transcript rows, screenshots, URLs, images, or generated assets allowed for this task, with semantic role for each video.
@@ -166,6 +175,7 @@ Each review entry must include:
 
 - `Reviewed Output`: section render, preview frames, inspect output, or final render path.
 - `Compared Against`: director playbook section id and section task id.
+- `Delivery Target Check`: whether the section supports the content goal and matches the channel, content type, artifact mode, format, and applicable success checks.
 - `Decision`: `approved`, `revision-required`, or `rejected`.
 - `Message Check`: whether the section transports the intended beat.
 - `Script Check`: whether it follows the director-owned script.
@@ -177,18 +187,20 @@ Final fusion is allowed only when every section listed in the playbook has a dir
 
 ### `11_critic-report.md`
 
-Critic-owned final acceptance record. Create or update it from the fresh critic session after the final package exists, including `thumbnail.png`, `../renders/final.mp4`, `../renders/final_with_thumbnail.mp4`, and frame-0/frame-1 evidence.
+Critic-owned final acceptance record. Create or update it from the fresh critic session after every required Delivery Target artifact and its evidence exist. Include video/audio/thumbnail checks only when those requirements apply.
 
 Each critic report must include:
 
-- `Reviewed Deliverables`: exact paths for final video, thumbnail, frame evidence, logs, sampled screenshots, and any inspect output.
-- `Context Received`: confirm the critic received only the minimal critic session packet, or list any extra context that was provided.
+- `QA Target Card`: repeat the target context received from the director.
+- `Target Alignment Check`: goal fit, channel fit, content-type fit, format fit, and desired-action/CTA clarity; mark irrelevant checks `not applicable`.
+- `Reviewed Deliverables`: exact paths for every required target artifact, metadata/logs, sampled previews, sequence/transition evidence, and any applicable thumbnail/frame evidence.
+- `Context Received`: confirm the critic received the QA Target Card plus the minimal evidence packet, or list any extra context that was provided.
 - `Verdict`: `passed`, `revision-required`, or `blocked`.
 - `Blocking Defects`: concrete defects with file/path, timestamp or frame, symptom, and expected correction.
-- `Thumbnail And Frame-0 Check`: thumbnail existence, dimensions, readability, frame 0, frame 1, and publishable output path.
+- `Thumbnail And Frame-0 Check`: record `not applicable` when no thumbnail package is required; otherwise check thumbnail existence, dimensions, readability, frame 0, frame 1, and publishable output path.
 - `Layout Sanity Check`: visible placement of captions, tiles, cards, screenshots, inserts, faces, proof details, CTA, and safe-zone elements.
-- `Asset And Caption Check`: missing assets, broken captures, placeholder content, caption collisions, mobile readability, and safe zones.
-- `Audio And Duration Check`: dimensions, duration, frame count, audio presence, and audio sync.
+- `Asset And Caption Check`: missing assets, broken captures, placeholder content, caption collisions, target-format readability, and applicable safe zones.
+- `Audio And Duration Check`: record `not applicable` for static artifacts; otherwise check dimensions, duration, frame count, required audio presence, and audio sync.
 - `Routing`: `cutter-revision`, `director-decision`, `non-blocking-note`, or `none`.
 - `Final Acceptance`: whether the video can be returned as publishable.
 
@@ -197,6 +209,8 @@ The critic verdict must be `passed` before final delivery unless the director ex
 ## Production Loop
 
 1. Director intake
+   - Run the short Mareike target-alignment conversation and wait for alignment unless the user explicitly requests best-judgment execution.
+   - Align and record the Delivery Target before creative planning or cutter work.
    - Inspect all provided materials.
    - Transcribe videos when needed.
    - Take notes across the full material set, not only per file.
@@ -224,19 +238,19 @@ The critic verdict must be `passed` before final delivery unless the director ex
 
 6. Final fusion and package creation
    - The cutter may fuse sections only after all sections are director-approved.
-   - The fusion task includes final transitions, final audio alignment, final captions, `../renders/final.mp4`, `thumbnail.png`, and `../renders/final_with_thumbnail.mp4`.
-   - The cutter must also return frame-0/frame-1 evidence, render metadata, and any sampled frames needed for final acceptance.
+   - The final assembly task must create every Delivery Target artifact in the required order and package. For video this includes final transitions, audio alignment, captions, `../renders/final.mp4`, and—when thumbnail packaging applies—`thumbnail.png` and `../renders/final_with_thumbnail.mp4`.
+   - The cutter must return target-appropriate metadata and sampled previews needed for final acceptance, plus video transition and frame-0/frame-1 evidence when applicable.
 
 7. Critic acceptance
    - In Codex, start a fresh critic subagent with `fork_context: false` or omitted.
-   - Give it only the minimal critic session packet, not the director playbook, section tasks, script rationale, or revision history.
+   - Give it the QA Target Card and minimal evidence packet, not the full director playbook, section tasks, script rationale, or revision history.
    - The critic reviews the complete final package in `11_critic-report.md` or returns a report the director stores there.
    - The critic sends feedback to the director.
    - If the verdict is `revision-required` or `blocked`, the director turns core publish blockers into a focused cutter revision task; only non-blocking concerns may receive a documented override.
    - Do not treat the output as publishable while a critic blocker is unresolved.
 
 8. Final director sign-off
-   - The director reviews the complete video and thumbnail.
+   - The director reviews the complete target artifact and any required thumbnail/package assets.
    - The director checks the critic report before final approval.
    - The job is complete only after final director approval, critic acceptance, and technical verification pass.
 
@@ -244,6 +258,8 @@ The critic verdict must be `passed` before final delivery unless the director ex
 
 These rules are mandatory unless the director explicitly approves an exception in the playbook or review artifact.
 
+- Do not start cutter execution or critic acceptance without a complete Delivery Target and matching QA Target Card.
+- QA must judge the stated content goal and delivery context. Never apply Reel, carousel, or 16:9 marketing-video rules merely because they are familiar defaults.
 - No added visual may overlap another added visual.
 - No caption may collide with an added visual, face, product, proof detail, CTA, or platform UI safe zone.
 - No graphical insert is allowed without a clear message purpose tied to a script beat.
@@ -257,10 +273,12 @@ These rules are mandatory unless the director explicitly approves an exception i
 - The cutter must not change script, concept, section order, claims, or key visuals without director approval.
 - Remote pages, arbitrary HTML, and external media must be captured or copied locally before final render.
 - Captions must use 2 to 4 words per line and never more than 4 words per line.
-- Inserted text, page screenshots, URL cards, labels, diagrams, and proof details must be readable on a 1080x1920 mobile render.
+- Inserted text, page screenshots, URL cards, labels, diagrams, and proof details must be readable at the approved output dimensions and intended viewing size.
 - Preserve faces, gestures, product details, proof visuals, and natural intent unless the director explicitly approves a cover, crop, or replacement.
 - Section renders and final renders must pass visual inspection, not only command-line validation.
-- A final package with a missing thumbnail, missing `final_with_thumbnail.mp4`, wrong frame 0, wrong dimensions, missing audio, shifted audio, blank frames, broken assets, random/off-canvas tiles, unreadable primary text, or major safe-zone collision is not publishable until the critic passes it after correction.
+- Every animated entrance target must be hidden before its scene can paint. Static CSS and synchronous GSAP setup are both required; a delayed `from()` or `fromTo()` alone is not accepted.
+- Every scene transition must have cut-adjacent evidence: frame before cut, exact cut, first frame after cut, first reveal, and settled state.
+- A final package with wrong approved dimensions, missing required audio, shifted audio, blank/broken assets, random/off-canvas elements, unreadable primary text, or major safe-zone collision is not publishable until the critic passes it after correction. When video thumbnail packaging applies, a missing thumbnail, missing `final_with_thumbnail.mp4`, or wrong frame 0 is also blocking.
 
 ## German TTS Option
 
@@ -285,3 +303,9 @@ Cutter responsibilities:
 - Return the audio file, duration proof, and preview render to the director.
 
 Do not use German TTS to replace usable original audio unless the user asks for a voiceover replacement or the director documents why the original audio is unusable.
+
+## English TTS Option
+
+When synthetic English narration is needed, use Carter VibeVoice through `scripts/generate-carter-english.mjs`. The helper automatically downloads the missing base or Carter GGUF model from `cstr/vibevoice-realtime-0.5b-GGUF`, uses 10 steps for the short test and 20 steps for final narration, and prefers Metal on macOS. Do not silently substitute a system voice. If Carter or CrispASR fails, return the concrete issue to the director and obtain explicit user approval before selecting another voice.
+
+The director owns the approved English spoken script and voice decision. The cutter must return the generated audio, duration proof, pronunciation/message check, loudness/peak check, clean-tail check, and the Carter generation log. Follow `url-scenes-and-english-tts.md` for the exact workflow.

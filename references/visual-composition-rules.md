@@ -11,6 +11,7 @@ Use these rules during director planning, cutter execution, and critic acceptanc
 5. Moving source-video inset
 6. Workflow contracts
 7. Critic acceptance
+8. Deterministic scene reveals
 
 ## 1. Decision Order
 
@@ -130,3 +131,8 @@ The fresh critic must block publication when any of these are true:
 
 Require sampled frames at the beginning, middle, and end of every moving inset and at least one representative frame for every repeated-card layout.
 
+## 8. Deterministic Scene Reveals
+
+For custom slides derived from URLs, websites, screenshots, or page copy, every element that animates into view must already be hidden before the slide can paint. Use static CSS plus a synchronous GSAP start-state setup before making the scene visible. A delayed `from()` or `fromTo()` is not sufficient because the completed layout can flash before its tween begins.
+
+Inspect the frame before each cut, the exact cut frame, the first frame after it, the first reveal, and the settled state. Follow `url-scenes-and-english-tts.md` for the implementation pattern and transition-frame acceptance gate.
